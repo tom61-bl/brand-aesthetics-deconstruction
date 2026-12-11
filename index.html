@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>品牌美学语言解剖图鉴 — Apple vs Google</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F8F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F3F5;
+      --ink: #121316;
+      --ink-secondary: #52555E;
+      --ink-muted: #7A7F8A;
+      --rule: #E4E6EB;
+      --rule-strong: #CFD3DC;
+
+      /* Brand Reference Tokens */
+      --apple-accent: #0071E3;
+      --apple-bg: #F5F5F7;
+      --apple-ink: #1D1D1F;
+
+      --google-blue: #1A73E8;
+      --google-red: #EA4335;
+      --google-yellow: #FBBC04;
+      --google-green: #34A853;
+
+      /* Dynamic Material You Demo Tokens (Mutable via JS) */
+      --m3-primary: #0B57D0;
+      --m3-on-primary: #FFFFFF;
+      --m3-container: #D3E3FD;
+      --m3-on-container: #041E49;
+      --m3-surface-1: #F0F4F9;
+      --m3-surface-2: #E9EEF6;
+      --m3-surface-3: #DDE3EA;
+
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-geo: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 248, 249, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dot-apple {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--ink);
+    }
+
+    .dot-google {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--google-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero h1 .serif-accent {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.08em;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      margin: 0;
+    }
+
+    .hero-meta-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .meta-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-col-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 32px);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .sec-subtitle {
+      margin: 10px 0 0;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      font-size: 15px;
+    }
+
+    /* Interactive Blind Test Stage */
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .blind-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .specimen-frame {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      padding: 36px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .specimen-frame.apple-stage {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(0, 113, 227, 0.22), transparent 46%),
+        radial-gradient(circle at 82% 78%, rgba(175, 82, 222, 0.20), transparent 48%),
+        linear-gradient(145deg, #EAECEF 0%, #F5F5F7 55%, #E3E7F0 100%);
+    }
+
+    .specimen-frame.google-stage {
+      background: #FFFFFF;
+      background-image: radial-gradient(#E2E6ED 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .specimen-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+
+    /* Specimen A: Pure Apple Aesthetic Card */
+    .card-apple {
+      width: 100%;
+      max-width: 330px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 22px;
+      color: #1D1D1F;
+      position: relative;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans SC', sans-serif;
+    }
+
+    .card-apple-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .card-apple-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #389BFF 0%, #0071E3 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+
+    .card-apple-temp {
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .card-apple-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 2px;
+    }
+
+    .card-apple-sub {
+      font-size: 13px;
+      color: #6E6E73;
+      margin: 0 0 18px;
+    }
+
+    .card-apple-slider {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      position: relative;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .card-apple-slider-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5AC8FA, #0071E3);
+    }
+
+    .card-apple-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: #0071E3;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    /* Specimen B: Pure Google Material 3 Card */
+    .card-google {
+      width: 100%;
+      max-width: 330px;
+      background: var(--m3-surface-1);
+      border-radius: 28px;
+      padding: 22px;
+      color: #1F1F1F;
+      position: relative;
+      font-family: var(--font-geo);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: background 0.25s ease;
+    }
+
+    .card-google-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card-google-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: var(--m3-container);
+      color: var(--m3-on-container);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .card-google-chip-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--m3-primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      transition: background 0.25s ease;
+    }
+
+    .card-google-temp {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--m3-on-container);
+      line-height: 1;
+    }
+
+    .card-google-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #1F1F1F;
+    }
+
+    .card-google-sub {
+      font-size: 13px;
+      color: #444746;
+      margin: 0 0 18px;
+    }
+
+    .card-google-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--m3-surface-3);
+      padding: 3px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      transition: background 0.25s ease;
+    }
+
+    .card-google-track-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--m3-primary);
+      transition: background 0.25s ease;
+    }
+
+    .card-google-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .card-google-btn-tonal {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--m3-container);
+      color: var(--m3-on-container);
+      font-family: var(--font-geo);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .card-google-btn-filled {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--m3-primary);
+      color: var(--m3-on-primary);
+      font-family: var(--font-geo);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    /* X-Ray Annotation Overlays */
+    .xray-notes {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 340px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      background: rgba(18, 19, 22, 0.92);
+      color: #F4F5F7;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .xray-active .xray-notes {
+      display: flex;
+    }
+
+    .xray-active .card-apple,
+    .xray-active .card-google {
+      outline: 2px dashed #FF4D4F;
+      outline-offset: 4px;
+    }
+
+    .xray-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .xray-key {
+      color: #9CA3AF;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-wrap {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* 4 Pillars Grid (Asymmetric) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .pillar-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .pillar-split {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .pillar-split strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .pillar-split span {
+      color: var(--ink-secondary);
+    }
+
+    /* 6 Recognition Layers */
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .layer-item {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .layer-copy {
+      padding: 28px 30px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .layer-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .layer-copy h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .layer-why {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+    }
+
+    .layer-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-point {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .brand-point strong {
+      color: var(--ink);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .layer-visual {
+      padding: 24px 28px;
+      background: #FCFCFD;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .visual-caption {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Color Swatch Interactive Lab */
+    .seed-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .seed-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .seed-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seed-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .seed-btn.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px #fff inset;
+    }
+
+    .color-proportion {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prop-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .prop-bar {
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--rule);
+    }
+
+    .prop-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Motion Lab */
+    .motion-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .motion-track-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .motion-track-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .motion-rail {
+      height: 36px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      position: relative;
+      padding: 4px;
+    }
+
+    .motion-puck {
+      width: 64px;
+      height: 28px;
+      border-radius: 999px;
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      will-change: transform;
+    }
+
+    .puck-apple {
+      background: #1D1D1F;
+      border-radius: 9px;
+      transition: transform 0.72s cubic-bezier(0.22, 1.38, 0.36, 1);
+    }
+
+    .puck-google {
+      background: var(--m3-primary);
+      border-radius: 999px;
+      transition: transform 0.56s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+    }
+
+    .motion-active .motion-puck {
+      transform: translateX(calc(100% * 3.1));
+    }
+
+    /* Summary Table */
+    .matrix-wrap {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Actionable Takeaway Grid */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .takeaway-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .takeaway-step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .takeaway-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .takeaway-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      color: var(--ink-muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .blind-grid,
+      .pillars-grid,
+      .layer-item {
+        grid-template-columns: 1fr;
+      }
+      .layer-copy {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .takeaway-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .motion-active .motion-puck {
+        transform: translateX(160px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-meta-box,
+      .pillar-split,
+      .takeaway-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-mark-dots" aria-hidden="true">
+          <span class="dot-apple"></span>
+          <span class="dot-google"></span>
+        </span>
+        <span>品牌美学语言解剖图鉴</span>
+      </a>
+      <nav class="nav-links" aria-label="章节导航">
+        <a href="#blind-test">01 盲测实验</a>
+        <a href="#why-unified">02 统一底层机制</a>
+        <a href="#six-layers">03 六层识别解剖</a>
+        <a href="#matrix">04 总览与借鉴</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">Visual Identity Deconstruction · Apple &amp; Google</div>
+          <h1>为什么去掉 Logo，<br />你依然能 <span class="serif-accent">0.3 秒</span> 认出它？</h1>
+          <p class="hero-lead">
+            顶级品牌的视觉统一，从来不是“设计师审美在线”那么简单，而是一套从<strong>设计哲学、数学几何、色彩算法、材质光影到工程代码护栏</strong>全链路贯通的美学操作系统。
+          </p>
+        </div>
+        <div class="hero-meta-box">
+          <div>
+            <div class="meta-col-title">
+              <span class="dot-apple" aria-hidden="true"></span> Apple 美学母题
+            </div>
+            <p class="meta-col-desc">
+              工业物理隐喻 × 极致减法。把软件当成精密打磨的玻璃与铝金属来雕琢，追求“光学通透”与“物理直觉”。
+            </p>
+          </div>
+          <div>
+            <div class="meta-col-title">
+              <span class="dot-google" aria-hidden="true"></span> Google 美学母题
+            </div>
+            <p class="meta-col-desc">
+              触感平面体系 × 普惠民主。把界面当成有层级、有色彩温度的智能纸张与几何积木，追求“清晰友好”与“全域适应”。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: BLIND TEST -->
+    <section id="blind-test">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">01 / BLIND TEST</span>
+          <h2 class="sec-title">先做个直觉实验：同一张卡片，零 Logo，你能认出吗？</h2>
+          <p class="sec-subtitle">
+            下面两张卡片承载完全相同的信息（室内温度、湿度、调节按钮），没有任何品牌名称或图标。打开右上角“透视标注模式”，看看是哪些具体参数瞬间触发了你的品牌记忆。
+          </p>
+        </div>
+        <button id="xrayToggle" class="toggle-btn" type="button" aria-pressed="false">
+          <span>开启透视标注（X-Ray）</span>
+        </button>
+      </div>
+
+      <div id="blindGrid" class="blind-grid">
+        <!-- Apple Specimen -->
+        <div class="specimen-frame apple-stage">
+          <span class="specimen-badge">样本 A · 光学物理范式</span>
+          <div class="card-apple">
+            <div class="card-apple-top">
+              <div class="card-apple-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4M3 12h18"/>
+                </svg>
+              </div>
+              <div class="card-apple-temp">22°</div>
+            </div>
+            <h3 class="card-apple-title">客厅空调</h3>
+            <p class="card-apple-sub">湿度 48% · 自动恒温运行中</p>
+            <div class="card-apple-slider">
+              <div class="card-apple-slider-fill"></div>
+            </div>
+            <button class="card-apple-btn" type="button">设为睡眠模式</button>
+          </div>
+          <div class="xray-notes" aria-live="polite">
+            <div class="xray-row"><span class="xray-key">材质层级</span><span>毛玻璃 backdrop-filter + 1px 高光内描边</span></div>
+            <div class="xray-row"><span class="xray-key">圆角基因</span><span>连续曲率 Squircle 风格（26px / 12px）</span></div>
+            <div class="xray-row"><span class="xray-key">色彩克制</span><span>90% 中性透底 + 单一系统蓝 #0071E3</span></div>
+            <div class="xray-row"><span class="xray-key">排印节奏</span><span>大数字紧凑字距 -0.04em，极简单按钮</span></div>
+          </div>
+        </div>
+
+        <!-- Google Specimen -->
+        <div class="specimen-frame google-stage">
+          <span class="specimen-badge">样本 B · 色调平面范式</span>
+          <div class="card-google">
+            <div class="card-google-top">
+              <div class="card-google-chip">
+                <span class="card-google-chip-dot" aria-hidden="true">❄</span>
+                <span>恒温中</span>
+              </div>
+              <div class="card-google-temp">22°</div>
+            </div>
+            <h3 class="card-google-title">客厅空调</h3>
+            <p class="card-google-sub">湿度 48% · 预计今晚节能 14%</p>
+            <div class="card-google-track">
+              <div class="card-google-track-fill"></div>
+            </div>
+            <div class="card-google-actions">
+              <button class="card-google-btn-tonal" type="button">定时</button>
+              <button class="card-google-btn-filled" type="button">睡眠模式</button>
+            </div>
+          </div>
+          <div class="xray-notes" aria-live="polite">
+            <div class="xray-row"><span class="xray-key">材质层级</span><span>实色 Tonal Surface 色阶（无模糊透底）</span></div>
+            <div class="xray-row"><span class="xray-key">圆角基因</span><span>28px 大圆角容器 + 全圆角胶囊（999px）</span></div>
+            <div class="xray-row"><span class="xray-key">色彩系统</span><span>HCT 同色系低饱和容器色 + 高对比主色</span></div>
+            <div class="xray-row"><span class="xray-key">排印节奏</span><span>几何圆润字体，明确的主/次胶囊操作组</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHY SO UNIFIED -->
+    <section id="why-unified">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">02 / SYSTEM ARCHITECTURE</span>
+          <h2 class="sec-title">第一步拆解：它们为什么能做到如此极致的统一？</h2>
+          <p class="sec-subtitle">
+            绝大多数公司做不好品牌统一，是因为把设计当成“视觉美化”（靠画稿和 PDF 规范）；而苹果和谷歌把美学做成了<strong>四层闭环系统</strong>——从最高层哲学一路编译到每一行渲染代码。
+          </p>
+        </div>
+      </div>
+
+      <!-- Inline Editorial Architecture SVG -->
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1040 310" width="1040" height="310" role="img" aria-labelledby="arch-title arch-desc">
+          <title id="arch-title">品牌美学统一的四层系统架构图</title>
+          <desc id="arch-desc">展示设计哲学、设计令牌与规范、工程与组织护栏、全媒介触点如何逐层传导形成高度统一的品牌视觉语言。</desc>
+          <defs>
+            <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7A7F8A" />
+            </marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071E3" />
+            </marker>
+          </defs>
+
+          <!-- Background subtle grid -->
+          <rect x="0" y="0" width="1040" height="310" fill="#FFFFFF" />
+
+          <!-- Connectors (drawn before boxes) -->
+          <line x1="224" y1="136" x2="268" y2="136" stroke="#7A7F8A" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+          <line x1="484" y1="136" x2="528" y2="136" stroke="#7A7F8A" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+          <line x1="744" y1="136" x2="788" y2="136" stroke="#0071E3" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+          <!-- Feedback loop bottom -->
+          <path d="M 904 228 L 904 268 Q 904 276 896 276 L 128 276 Q 120 276 120 268 L 120 232"
+                fill="none" stroke="#CFD3DC" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-ink)" />
+          <rect x="404" y="264" width="232" height="24" fill="#FFFFFF" />
+          <text x="520" y="280" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" fill="#7A7F8A">用户心智沉淀 → 反哺下一代设计语言演进</text>
+
+          <!-- Stage 1 -->
+          <rect x="16" y="44" width="208" height="184" rx="10" fill="#F8F8F9" stroke="#CFD3DC" stroke-width="1.2" />
+          <rect x="30" y="58" width="58" height="20" rx="4" fill="#E4E6EB" />
+          <text x="59" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#121316">LAYER 01</text>
+          <text x="30" y="106" font-family="Inter, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#121316">第一性设计哲学</text>
+          <text x="30" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#52555E">回答“产品本质是什么”</text>
+          <line x1="30" y1="148" x2="210" y2="148" stroke="#E4E6EB" />
+          <text x="30" y="170" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#121316">Apple：物理材质 + 极致减法</text>
+          <text x="30" y="192" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#1A73E8">Google：智能纸张 + 普惠清晰</text>
+
+          <!-- Stage 2 -->
+          <rect x="276" y="44" width="208" height="184" rx="10" fill="#F8F8F9" stroke="#CFD3DC" stroke-width="1.2" />
+          <rect x="290" y="58" width="58" height="20" rx="4" fill="#E4E6EB" />
+          <text x="319" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#121316">LAYER 02</text>
+          <text x="290" y="106" font-family="Inter, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#121316">代码化设计令牌</text>
+          <text x="290" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#52555E">把审美翻译成数学变量</text>
+          <line x1="290" y1="148" x2="470" y2="148" stroke="#E4E6EB" />
+          <text x="290" y="170" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#121316">HIG · SF Symbols · 语义色</text>
+          <text x="290" y="192" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#1A73E8">Material 3 · HCT 算法 · Tokens</text>
+
+          <!-- Stage 3 -->
+          <rect x="536" y="44" width="208" height="184" rx="10" fill="#F8F8F9" stroke="#CFD3DC" stroke-width="1.2" />
+          <rect x="550" y="58" width="58" height="20" rx="4" fill="#E4E6EB" />
+          <text x="579" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#121316">LAYER 03</text>
+          <text x="550" y="106" font-family="Inter, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#121316">工程与组织护栏</text>
+          <text x="550" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#52555E">让“丑的设计”更难写出来</text>
+          <line x1="550" y1="148" x2="730" y2="148" stroke="#E4E6EB" />
+          <text x="550" y="170" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#121316">SwiftUI 默认即合规 + 集权把关</text>
+          <text x="550" y="192" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#1A73E8">跨端组件库 + 自动无障碍校验</text>
+
+          <!-- Stage 4 (Focal) -->
+          <rect x="796" y="44" width="228" height="184" rx="10" fill="#F0F7FF" stroke="#0071E3" stroke-width="1.6" />
+          <rect x="810" y="58" width="68" height="20" rx="4" fill="#0071E3" />
+          <text x="844" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">OUTCOME</text>
+          <text x="810" y="106" font-family="Inter, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#121316">全媒介感官闭环</text>
+          <text x="810" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#52555E">任何截图/实物都有“家族脸”</text>
+          <line x1="810" y1="148" x2="1010" y2="148" stroke="#BFD9F8" />
+          <text x="810" y="170" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#121316">硬件倒角 = 系统图标 = 零售店</text>
+          <text x="810" y="192" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" fill="#1A73E8">Android = Web = Workspace</text>
+        </svg>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-tag">PILLAR 01 · 源头唯一性</span>
+          <h3>先有物理/认知隐喻，再有视觉样式</h3>
+          <p>普通品牌先选“今年流行的配色和字体”；苹果和谷歌先定义<strong>世界观</strong>。所有具体像素只是这个世界观的自然推演，因此天然不会打架。</p>
+          <div class="pillar-split">
+            <div><strong>Apple</strong><span>软件是硬件的光学延伸，遵循真实世界的光线折射与弹性惯性。</span></div>
+            <div><strong>Google</strong><span>界面是可变形的智能纸张与墨水，遵循明确的 Z 轴层次与信息网格。</span></div>
+          </div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-tag">PILLAR 02 · 工程护栏</span>
+          <h3>靠“系统默认值”赢，而不是靠设计师加班盯</h3>
+          <p>成千上万名工程师每天都在写新页面，靠人工审核必然走样。真正让美学不走样的是<strong>开箱即用的原生框架与算法约束</strong>。</p>
+          <div class="pillar-split">
+            <div><strong>Apple</strong><span>SwiftUI 默认自带连续曲率、弹性动画、动态字号与暗黑语义色。</span></div>
+            <div><strong>Google</strong><span>Material 3 用 HCT 色彩算法自动算出全套高对比度安全色板。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 6 LAYERS OF INSTANT RECOGNITION -->
+    <section id="six-layers">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">03 / SIX LAYERS OF RECOGNITION</span>
+          <h2 class="sec-title">第二步拆解：人眼从哪 6 个层面“一眼认出”品牌？</h2>
+          <p class="sec-subtitle">
+            当你瞥见一张没有 Logo 的图时，大脑的视觉皮层会在 300 毫秒内并行扫描以下 <strong>6 个信号层</strong>。只要其中 3 层同时命中，品牌身份就已经被锁定。
+          </p>
+        </div>
+      </div>
+
+      <div class="layer-list">
+
+        <!-- LAYER 1: GEOMETRY -->
+        <article class="layer-item">
+          <div class="layer-copy">
+            <div>
+              <div class="layer-index">LAYER 01 / GEOMETRY &amp; CURVATURE</div>
+              <h3>几何基因与圆角曲率</h3>
+              <p class="layer-why">人眼对轮廓的敏感度高于色彩。圆角怎么转弯、按钮是方是圆，是品牌最底层的“骨骼”。</p>
+            </div>
+            <div class="layer-compare">
+              <div class="brand-point">
+                <strong>Apple · 超椭圆连续曲率（Squircle / G2）</strong>
+                直线到圆弧之间没有突兀的切点，曲率平滑过渡——这与 iPhone 金属中框的 CNC 倒角是同一套数学曲线。
+              </div>
+              <div class="brand-point">
+                <strong>Google · 纯几何圆角 + 胶囊（Pill）+ 有机图形</strong>
+                偏爱极清晰的几何辨识度：全圆角胶囊按钮、圆形悬浮按钮（FAB）、大圆角卡片，以及 M3 特有的波浪/花瓣徽章形状。
+              </div>
+            </div>
+          </div>
+          <div class="layer-visual">
+            <svg viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="geo-title geo-desc">
+              <title id="geo-title">Apple 超椭圆连续曲率与 Google 几何胶囊对比图</title>
+              <desc id="geo-desc">左侧展示普通圆角与 Apple Squircle 的曲率过渡差异，右侧展示 Google 的大圆角卡片、胶囊按钮与圆形 FAB。</desc>
+
+              <!-- Left Panel: Apple Squircle vs Standard -->
+              <text x="115" y="24" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#121316">Apple：G2 连续曲率（Squircle）</text>
+              <!-- Standard circular radius (dashed reference) -->
+              <rect x="45" y="44" width="140" height="140" rx="34" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3" />
+              <!-- Squircle path (continuous curvature) -->
+              <path d="M 115,44 C 166,44 185,63 185,114 C 185,165 166,184 115,184 C 64,184 45,165 45,114 C 45,63 64,44 115,44 Z"
+                    fill="#1D1D1F" fill-opacity="0.06" stroke="#0071E3" stroke-width="2.4" />
+              <!-- Tangent callout -->
+              <circle cx="151" cy="44" r="3.5" fill="#94A3B8" />
+              <line x1="151" y1="44" x2="162" y2="33" stroke="#94A3B8" stroke-width="1" />
+              <text x="166" y="36" font-family="Inter, Noto Sans SC, sans-serif" font-size="9.5" fill="#64748B">圆角切点</text>
+
+              <circle cx="174" cy="64" r="3.5" fill="#0071E3" />
+              <text x="115" y="210" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" fill="#52555E">无“直→弯”视觉折痕，像打磨过的鹅卵石</text>
+
+              <!-- Divider -->
+              <line x1="250" y1="20" x2="250" y2="215" stroke="#E4E6EB" />
+
+              <!-- Right Panel: Google Shapes -->
+              <text x="368" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#121316">Google：胶囊 + 纯几何形状家族</text>
+              <!-- Pill button -->
+              <rect x="284" y="48" width="112" height="40" rx="20" fill="#D3E3FD" stroke="#1A73E8" stroke-width="1.5" />
+              <text x="340" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#041E49">Stadium Pill</text>
+              <!-- Circular FAB -->
+              <circle cx="430" cy="68" r="22" fill="#1A73E8" />
+              <path d="M 430 60 v 16 M 422 68 h 16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              <!-- M3 Soft Squarish Card -->
+              <rect x="284" y="106" width="96" height="72" rx="24" fill="#E9EEF6" stroke="#94A3B8" stroke-width="1.2" />
+              <text x="332" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#444746">r = 24–28dp</text>
+              <!-- M3 Expressive Organic Badge -->
+              <path d="M 424 108 C 433 108 438 114 445 117 C 452 120 458 125 458 134 C 458 143 452 148 449 155 C 446 162 441 168 432 168 C 423 168 418 162 411 159 C 404 156 398 151 398 142 C 398 133 404 128 407 121 C 410 114 415 108 424 108 Z"
+                    fill="#C4EED0" stroke="#34A853" stroke-width="1.5" />
+              <text x="428" y="142" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="10" font-weight="600" fill="#072711">有机徽章</text>
+
+              <text x="368" y="210" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" fill="#52555E">形态区分明确：胶囊=操作，圆角块=内容</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- LAYER 2: MATERIALITY & DEPTH -->
+        <article class="layer-item">
+          <div class="layer-copy">
+            <div>
+              <div class="layer-index">LAYER 02 / MATERIALITY &amp; ELEVATION</div>
+              <h3>材质、光影与空间深度</h3>
+              <p class="layer-why">同样是“浮在背景上的弹窗或导航栏”，两大品牌表达“谁在上层”的物理逻辑截然相反。</p>
+            </div>
+            <div class="layer-compare">
+              <div class="brand-point">
+                <strong>Apple · 光学半透明（Vibrancy &amp; Glass）</strong>
+                通过高斯模糊透出底层色彩、叠加极细高光描边（Hairline Specular）和柔和环境阴影，让你感觉界面由多层磨砂玻璃悬浮构成。
+              </div>
+              <div class="brand-point">
+                <strong>Google · 色调表面阶梯（Tonal Elevation）</strong>
+                不依赖模糊，而是把主题色按不同百分比混入底色（Surface 0 → +1 → +2 → +3），靠干净的色阶明度差与明确边界建立 Z 轴层级。
+              </div>
+            </div>
+          </div>
+          <div class="layer-visual">
+            <svg viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="mat-title mat-desc">
+              <title id="mat-title">Apple 光学毛玻璃与 Google 色调层级剖面图</title>
+              <desc id="mat-desc">左侧用半透明玻璃叠层展示 Apple 的模糊与高光边框深度，右侧用 4 级色阶卡片展示 Google Material 3 的 Tonal Elevation。</desc>
+              <defs>
+                <linearGradient id="apple-mesh" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#60A5FA" />
+                  <stop offset="55%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#F472B6" />
+                </linearGradient>
+              </defs>
+
+              <!-- Apple Glass Stack -->
+              <text x="118" y="24" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#121316">Apple：透光毛玻璃层级</text>
+              <rect x="30" y="42" width="176" height="142" rx="18" fill="url(#apple-mesh)" opacity="0.85" />
+              <!-- Frosted card 1 -->
+              <rect x="46" y="60" width="144" height="58" rx="14" fill="#FFFFFF" fill-opacity="0.58" stroke="#FFFFFF" stroke-width="1.4" />
+              <text x="60" y="84" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#1D1D1F">Vibrancy 透底层色</text>
+              <text x="60" y="102" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#374151">blur(28px) + 1px spec</text>
+              <!-- Frosted pill 2 -->
+              <rect x="64" y="128" width="108" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="1.4" />
+              <text x="118" y="150" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#1D1D1F">高光折射边缘</text>
+              <text x="118" y="210" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" fill="#52555E">光感通透，内容随时隐约感知上下文</text>
+
+              <!-- Divider -->
+              <line x1="240" y1="20" x2="240" y2="215" stroke="#E4E6EB" />
+
+              <!-- Google Tonal Surface Ladder -->
+              <text x="360" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#121316">Google：Tonal Surface 色阶</text>
+              <rect x="266" y="42" width="188" height="142" rx="18" fill="#F8FAFD" stroke="#E2E8F0" />
+              <text x="278" y="60" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748B">Surface 0 · #F8FAFD</text>
+
+              <rect x="280" y="68" width="160" height="106" rx="14" fill="#F0F4F9" stroke="#DCE3EE" />
+              <text x="292" y="86" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">Container Low · #F0F4F9</text>
+
+              <rect x="294" y="94" width="132" height="70" rx="12" fill="#E3ECF8" stroke="#CBD8EC" />
+              <text x="306" y="112" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1E3A8A">Container · #E3ECF8</text>
+
+              <rect x="308" y="122" width="104" height="32" rx="16" fill="#D3E3FD" />
+              <text x="360" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#041E49">Active · #D3E3FD</text>
+
+              <text x="360" y="210" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" fill="#52555E">零模糊依赖，低端设备也清晰锐利</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- LAYER 3: COLOR ARCHITECTURE (INTERACTIVE) -->
+        <article class="layer-item">
+          <div class="layer-copy">
+            <div>
+              <div class="layer-index">LAYER 03 / COLOR ARCHITECTURE</div>
+              <h3>色彩比例与情感温度</h3>
+              <p class="layer-why">品牌识别很少靠“某个单一色值”，而是靠<strong>整张画面的色彩配比（Color Ratio）</strong>和明暗对比关系。</p>
+            </div>
+            <div class="layer-compare">
+              <div class="brand-point">
+                <strong>Apple · 90% 无彩色画廊 + 10% 手术刀式高亮</strong>
+                极度克制：纯白/钛灰/深黑铺满画布，把舞台让给产品照片或内容本身；系统蓝（<code>#0071E3</code>）只出现在关键交互点。
+              </div>
+              <div class="brand-point">
+                <strong>Google · 四原色基因 + HCT 动态柔和容器色</strong>
+                品牌标志保留红黄蓝绿的欢快基因，但界面中用 HCT 色彩空间生成低饱和暖调底色，保证人眼久看不累且 100% 满足无障碍对比度。
+              </div>
+            </div>
+          </div>
+          <div class="layer-visual">
+            <div class="color-proportion">
+              <div>
+                <div class="prop-row-label">
+                  <span>Apple 典型画面色彩配比</span>
+                  <span style="color: var(--ink-muted); font-weight: 400;">高反差 · 极简中性</span>
+                </div>
+                <div class="prop-bar">
+                  <div class="prop-seg" style="width: 64%; background: #FFFFFF; color: #1D1D1F;">64% 纯白/浅灰</div>
+                  <div class="prop-seg" style="width: 26%; background: #1D1D1F; color: #FFFFFF;">26% 深墨</div>
+                  <div class="prop-seg" style="width: 10%; background: #0071E3; color: #FFFFFF;">10%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="prop-row-label">
+                  <span>Google Material You 动态色阶（点击下方种子色实时切换）</span>
+                  <span style="color: var(--ink-muted); font-weight: 400;">温和 · 算法和谐</span>
+                </div>
+                <div class="prop-bar">
+                  <div class="prop-seg" id="seg-s1" style="width: 44%; background: var(--m3-surface-1); color: #1F1F1F;">44% Surface</div>
+                  <div class="prop-seg" id="seg-s2" style="width: 24%; background: var(--m3-surface-2); color: #1F1F1F;">24% L2</div>
+                  <div class="prop-seg" id="seg-c" style="width: 20%; background: var(--m3-container); color: var(--m3-on-container);">20% 容器</div>
+                  <div class="prop-seg" id="seg-p" style="width: 12%; background: var(--m3-primary); color: #FFFFFF;">12%</div>
+                </div>
+              </div>
+
+              <div class="seed-bar" role="group" aria-label="切换 Material You 种子色">
+                <span class="seed-label">体验 Google 动态取色（同时更新顶部盲测卡）：</span>
+                <button class="seed-btn active" type="button" data-theme="blue" style="background: #1A73E8;" aria-label="谷歌蓝"></button>
+                <button class="seed-btn" type="button" data-theme="green" style="background: #1E8E3E;" aria-label="鼠尾草绿"></button>
+                <button class="seed-btn" type="button" data-theme="terracotta" style="background: #B3261E;" aria-label="赤陶暖红"></button>
+                <button class="seed-btn" type="button" data-theme="purple" style="background: #6750A4;" aria-label="鸢尾紫"></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAYER 4: TYPOGRAPHY & RHYTHM -->
+        <article class="layer-item">
+          <div class="layer-copy">
+            <div>
+              <div class="layer-index">LAYER 04 / TYPOGRAPHY &amp; RHYTHM</div>
+              <h3>字体性格与版面节奏</h3>
+              <p class="layer-why">字体是品牌的“声音”。哪怕只给你看一行黑白字，字腔的圆润度、字距松紧与对齐方式也能暴露身份。</p>
+            </div>
+            <div class="layer-compare">
+              <div class="brand-point">
+                <strong>Apple · SF Pro（紧密、精准、居中画廊感）</strong>
+                大标题采用负字距（<code>-0.03em</code>）+ 极强字重落差，官网与发布会偏好居中对称与奢侈品式的超大留白。
+              </div>
+              <div class="brand-point">
+                <strong>Google · Google Sans（几何正圆、舒展、工具书网格）</strong>
+                字母 <code>o / e / a</code> 呈现标志性的几何圆形字腔，自带友好亲和力；版面偏向清晰的左对齐栅格，强调信息扫描效率。
+              </div>
+            </div>
+          </div>
+          <div class="layer-visual">
+            <svg viewBox="0 0 480 220" width="480" height="220" role="img" aria-labelledby="typo-title typo-desc">
+              <title id="typo-title">Apple 与 Google 字体排印与版面节奏对比</title>
+              <desc id="typo-desc">上方对比 SF Pro 紧凑字距居中排版，下方对比 Google Sans 几何圆润字腔与左对齐信息流。</desc>
+
+              <!-- Apple Typo Specimen -->
+              <rect x="16" y="14" width="448" height="88" rx="12" fill="#FFFFFF" stroke="#E4E6EB" />
+              <text x="32" y="34" font-family="JetBrains Mono, monospace" font-size="10" fill="#7A7F8A">APPLE · 居中对称 · letter-spacing: -0.035em</text>
+              <text x="240" y="68" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="-1.2" fill="#1D1D1F">Pro. Beyond.</text>
+              <text x="240" y="88" text-anchor="middle" font-family="-apple-system, Inter, Noto Sans SC, sans-serif" font-size="12" fill="#6E6E73">超瓷晶面板，强悍更胜以往。</text>
+
+              <!-- Google Typo Specimen -->
+              <rect x="16" y="116" width="448" height="90" rx="12" fill="#F8FAFD" stroke="#DCE3EE" />
+              <text x="32" y="136" font-family="JetBrains Mono, monospace" font-size="10" fill="#1A73E8">GOOGLE · 左对齐栅格 · 几何圆形字腔 (o / e / g)</text>
+              <text x="32" y="170" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.2" fill="#1F1F1F">Helpful by design.</text>
+              <text x="32" y="191" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="12" fill="#444746">为全球十亿级设备提供清晰、友好、无障碍的信息体验。</text>
+              <!-- Dedicated Geometric 'o' Counter Specimen on the right -->
+              <g transform="translate(382, 134)">
+                <rect x="0" y="0" width="66" height="58" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+                <circle cx="33" cy="28" r="15" fill="none" stroke="#1F1F1F" stroke-width="4.2" />
+                <circle cx="33" cy="28" r="15" fill="none" stroke="#EA4335" stroke-width="1.2" stroke-dasharray="3,2" />
+                <text x="33" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#EA4335">正圆字腔</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- LAYER 5: ICONOGRAPHY & IMAGERY -->
+        <article class="layer-item">
+          <div class="layer-copy">
+            <div>
+              <div class="layer-index">LAYER 05 / ICONOGRAPHY &amp; IMAGERY</div>
+              <h3>图标语言与视觉影像</h3>
+              <p class="layer-why">同样画一个“云朵”或“提示插图”，选真实摄影还是几何插画、线条怎么收尾，直接决定了品牌的“人格”。</p>
+            </div>
+            <div class="layer-compare">
+              <div class="brand-point">
+                <strong>Apple · SF Symbols + 影棚微距静物摄影</strong>
+                几乎不用卡通矢量插画；用极致打光的硬件微距特写传递高级感。6000+ 图标与 9 级字重严格同步，圆润收口。
+              </div>
+              <div class="brand-point">
+                <strong>Google · Material Symbols + 几何叙事插画</strong>
+                图标建立在 24dp 几何网格上，支持可变填充/圆角；大量使用明快、包容、带故事感的几何矢量插画消解技术冰冷感。
+              </div>
+            </div>
+          </div>
+          <div class="layer-visual">
+            <svg viewBox="0 0 480 210" width="480" height="210" role="img" aria-labelledby="img-title img-desc">
+              <title id="img-title">Apple 静物光学美学与 Google 几何插画美学对比</title>
+              <desc id="img-desc">左侧展示苹果偏爱的暗调微距光学折射与精细线性符号，右侧展示谷歌偏爱的四原色几何图形组合与清晰功能图标。</desc>
+              <defs>
+                <radialGradient id="studio-glow" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.55" />
+                  <stop offset="50%" stop-color="#1E293B" />
+                  <stop offset="100%" stop-color="#09090B" />
+                </radialGradient>
+              </defs>
+
+              <!-- Apple Studio Imagery -->
+              <rect x="16" y="16" width="212" height="178" rx="16" fill="url(#studio-glow)" />
+              <!-- Abstract studio titanium lens ring -->
+              <circle cx="122" cy="96" r="46" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="10" />
+              <circle cx="122" cy="96" r="41" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" />
+              <circle cx="122" cy="96" r="24" fill="#0F172A" stroke="#60A5FA" stroke-width="1.5" />
+              <circle cx="114" cy="88" r="5" fill="#93C5FD" opacity="0.7" />
+              <text x="122" y="174" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11" fill="#E2E8F0">影棚级微距光学 · 材质即主角</text>
+
+              <!-- Google Geometric Illustration -->
+              <rect x="252" y="16" width="212" height="178" rx="16" fill="#F8FAFD" stroke="#E2E8F0" />
+              <!-- Playful Google 4-color geometric composition -->
+              <circle cx="316" cy="88" r="26" fill="#4285F4" />
+              <rect x="348" y="62" width="52" height="52" rx="14" fill="#FBBC04" />
+              <path d="M 304 136 A 30 30 0 0 1 364 136 Z" fill="#34A853" />
+              <circle cx="394" cy="128" r="14" fill="#EA4335" />
+              <line x1="286" y1="136" x2="430" y2="136" stroke="#1F1F1F" stroke-width="1.5" stroke-linecap="round" />
+              <text x="358" y="174" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="11" fill="#444746">明快几何图形 · 友好叙事感</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- LAYER 6: MOTION PHYSICS (INTERACTIVE) -->
+        <article class="layer-item">
+          <div class="layer-copy">
+            <div>
+              <div class="layer-index">LAYER 06 / MOTION PHYSICS</div>
+              <h3>动效物理与交互手感</h3>
+              <p class="layer-why">静态图之外，只要界面一动起来，品牌辨识度会再放大 10 倍。两者的物理引擎哲学完全不同。</p>
+            </div>
+            <div class="layer-compare">
+              <div class="brand-point">
+                <strong>Apple · 弹簧物理（Spring Physics）</strong>
+                用质量、刚度与阻尼计算运动，而非固定时长；带有克制的回弹惯性，且随时可被手指打断，像拨动真实的机械开关。
+              </div>
+              <div class="brand-point">
+                <strong>Google · 强调缓动曲线（Emphasized Easing）</strong>
+                瞬间加速起步、极长而丝滑地减速落位，几乎没有多余回弹；配合“容器变形”与点击涟漪（Ripple），高效指向结果。
+              </div>
+            </div>
+          </div>
+          <div class="layer-visual">
+            <div id="motionStage" class="motion-stage">
+              <div class="motion-track-box">
+                <div class="motion-track-head">
+                  <strong>Apple · Spring 弹性惯性（带微幅回弹）</strong>
+                  <span style="font-family: var(--font-mono); color: var(--ink-muted);">overshoot</span>
+                </div>
+                <div class="motion-rail">
+                  <div class="motion-puck puck-apple">Spring</div>
+                </div>
+              </div>
+
+              <div class="motion-track-box">
+                <div class="motion-track-head">
+                  <strong>Google · Emphasized 快出慢落（零回弹）</strong>
+                  <span style="font-family: var(--font-mono); color: var(--ink-muted);">cubic(0.2, 0, 0, 1)</span>
+                </div>
+                <div class="motion-rail">
+                  <div class="motion-puck puck-google">M3 Ease</div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: center;">
+                <button id="motionBtn" class="toggle-btn" type="button">触发动效手感对比</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: SUMMARY MATRIX & TAKEAWAY -->
+    <section id="matrix">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">04 / SYNTHESIS &amp; PLAYBOOK</span>
+          <h2 class="sec-title">一张表总览双巨头美学密码，以及我们能抄走的 4 条作业</h2>
+          <p class="sec-subtitle">
+            好的设计语言不是“好看的元素堆砌”，而是<strong>做减法后的高度一致</strong>。以下是完整对照与任何团队都能直接落地的建系方法。
+          </p>
+        </div>
+      </div>
+
+      <div class="matrix-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">识别层面</th>
+              <th style="width: 41%;">Apple（工业物理 · 光学减法）</th>
+              <th style="width: 41%;">Google（智能纸张 · 普惠几何）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>底层哲学</strong></td>
+              <td>软硬一体，软件是玻璃与金属的延伸，追求直觉与精密感</td>
+              <td>信息民主化，跨端普惠，追求清晰度、亲和力与个性化</td>
+            </tr>
+            <tr>
+              <td><strong>几何轮廓</strong></td>
+              <td>G2 连续曲率 Squircle，圆角与机身倒角同源</td>
+              <td>大圆角容器（24–28dp）+ 全圆角胶囊按钮 + 圆形 FAB</td>
+            </tr>
+            <tr>
+              <td><strong>材质深度</strong></td>
+              <td>毛玻璃透底（Vibrancy）+ 1px 高光描边 + 柔和环境光</td>
+              <td>实色 Tonal Surface 阶梯色差，零模糊依赖，边界干脆</td>
+            </tr>
+            <tr>
+              <td><strong>色彩策略</strong></td>
+              <td>90% 黑白灰无彩画布 + 单一焦点蓝，内容和摄影是唯一色彩</td>
+              <td>四原色品牌基因 + HCT 算法动态色板，柔和低饱和容器色</td>
+            </tr>
+            <tr>
+              <td><strong>字体排版</strong></td>
+              <td>SF Pro 负字距大标题 + 居中画廊式大留白</td>
+              <td>Google Sans 几何圆润字腔 + 左对齐高效信息栅格</td>
+            </tr>
+            <tr>
+              <td><strong>动效物理</strong></td>
+              <td>真实弹簧物理（可打断、自然惯性微弹）</td>
+              <td>Emphasized 缓动曲线（快起慢落、容器变形、涟漪反馈）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="takeaway-grid">
+        <div class="takeaway-card">
+          <div class="takeaway-step">STEP 01</div>
+          <h4>先定 1 个物理隐喻</h4>
+          <p>别急着画页面。先决定你的产品像“精装书”、“工业仪表”还是“便签纸”，以此过滤掉 80% 不搭的装饰。</p>
+        </div>
+        <div class="takeaway-card">
+          <div class="takeaway-step">STEP 02</div>
+          <h4>锁死 3 个核心几何参数</h4>
+          <p>固定你的圆角阶梯、描边粗细和间距网格（如 4px/8px）。人眼最先记住的是比例和轮廓，而不是文案。</p>
+        </div>
+        <div class="takeaway-card">
+          <div class="takeaway-step">STEP 03</div>
+          <h4>管住色彩比例</h4>
+          <p>用 85% 中性底色托底，只留 1–2 个高识别强调色。一旦满屏都是重点色，品牌感会瞬间归零。</p>
+        </div>
+        <div class="takeaway-card">
+          <div class="takeaway-step">STEP 04</div>
+          <h4>把审美写成代码变量</h4>
+          <p>不要只写 PDF 规范文档。把颜色、圆角、字阶、缓动写成 CSS Variables / Design Tokens，让团队默认就能做对。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>品牌美学语言解剖图鉴 · Apple HIG × Google Material Design 3</span>
+      <span>单文件交互式图解 · 可直接在浏览器打开或离线分享</span>
+    </footer>
+  </main>
+
+  <script>
+    // 1. X-Ray Anatomy Toggle
+    const xrayToggle = document.getElementById('xrayToggle');
+    const blindGrid = document.getElementById('blindGrid');
+    xrayToggle.addEventListener('click', () => {
+      const isPressed = xrayToggle.getAttribute('aria-pressed') === 'true';
+      const nextState = !isPressed;
+      xrayToggle.setAttribute('aria-pressed', String(nextState));
+      xrayToggle.querySelector('span').textContent = nextState
+        ? '关闭透视标注（X-Ray）'
+        : '开启透视标注（X-Ray）';
+      blindGrid.classList.toggle('xray-active', nextState);
+    });
+
+    // 2. Google Material You HCT Dynamic Palette Switcher
+    const m3Themes = {
+      blue: {
+        primary: '#0B57D0',
+        container: '#D3E3FD',
+        onContainer: '#041E49',
+        s1: '#F0F4F9',
+        s2: '#E9EEF6',
+        s3: '#DDE3EA'
+      },
+      green: {
+        primary: '#146C2E',
+        container: '#C4EED0',
+        onContainer: '#072711',
+        s1: '#F1F6F1',
+        s2: '#E6EFE7',
+        s3: '#D5E3D8'
+      },
+      terracotta: {
+        primary: '#B3261E',
+        container: '#F9DEDC',
+        onContainer: '#410E0B',
+        s1: '#FBF2F1',
+        s2: '#F6E7E5',
+        s3: '#ECD7D4'
+      },
+      purple: {
+        primary: '#6750A4',
+        container: '#EADDFF',
+        onContainer: '#21005D',
+        s1: '#F7F2FA',
+        s2: '#EFE8F6',
+        s3: '#E4DAEE'
+      }
+    };
+
+    const seedButtons = document.querySelectorAll('.seed-btn');
+    seedButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.theme;
+        const t = m3Themes[key];
+        if (!t) return;
+        const root = document.documentElement.style;
+        root.setProperty('--m3-primary', t.primary);
+        root.setProperty('--m3-container', t.container);
+        root.setProperty('--m3-on-container', t.onContainer);
+        root.setProperty('--m3-surface-1', t.s1);
+        root.setProperty('--m3-surface-2', t.s2);
+        root.setProperty('--m3-surface-3', t.s3);
+
+        seedButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // 3. Motion Physics Comparison Lab
+    const motionBtn = document.getElementById('motionBtn');
+    const motionStage = document.getElementById('motionStage');
+    motionBtn.addEventListener('click', () => {
+      motionStage.classList.toggle('motion-active');
+    });
+  </script>
+</body>
+</html>
