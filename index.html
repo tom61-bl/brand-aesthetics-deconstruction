@@ -854,6 +854,246 @@
       transform: translateX(calc(100% * 3.1));
     }
 
+    /* Classic Design Hall of Fame */
+    .classics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .classic-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .classic-stage {
+      height: 188px;
+      background: #F4F5F7;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .classic-stage.dark {
+      background: #111215;
+    }
+
+    .classic-stage.warm {
+      background: #F4EFE6;
+    }
+
+    .classic-year {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+
+    .classic-stage.dark .classic-year {
+      background: rgba(255, 255, 255, 0.12);
+      color: #E5E7EB;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .classic-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .classic-brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .classic-body h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .classic-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Cross-Industry Brand Atlas */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .atlas-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.2s ease;
+    }
+
+    .atlas-card.is-hidden {
+      display: none;
+    }
+
+    .atlas-card.wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .atlas-card.wide.is-hidden {
+      display: none;
+    }
+
+    .atlas-visual {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .atlas-card.wide .atlas-visual {
+      border-bottom: none;
+      border-right: 1px solid var(--rule);
+    }
+
+    .atlas-type-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+
+    .atlas-content {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .atlas-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .atlas-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .atlas-motto {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .atlas-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .dna-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dna-chip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+
+    .swatch-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: inline-block;
+    }
+
     /* Summary Table */
     .matrix-wrap {
       background: var(--surface);
@@ -934,8 +1174,15 @@
       .hero-grid,
       .blind-grid,
       .pillars-grid,
-      .layer-item {
+      .layer-item,
+      .classics-grid,
+      .atlas-grid,
+      .atlas-card.wide {
         grid-template-columns: 1fr;
+      }
+      .atlas-card.wide .atlas-visual {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
       }
       .layer-copy {
         border-right: none;
@@ -978,9 +1225,11 @@
       </a>
       <nav class="nav-links" aria-label="章节导航">
         <a href="#blind-test">01 盲测实验</a>
-        <a href="#why-unified">02 统一底层机制</a>
-        <a href="#six-layers">03 六层识别解剖</a>
-        <a href="#matrix">04 总览与借鉴</a>
+        <a href="#why-unified">02 统一机制</a>
+        <a href="#six-layers">03 六层解剖</a>
+        <a href="#classics">04 经典设计</a>
+        <a href="#other-brands">05 跨界图谱</a>
+        <a href="#matrix">06 总结借鉴</a>
       </nav>
     </div>
   </header>
@@ -1545,11 +1794,486 @@
       </div>
     </section>
 
-    <!-- SECTION 4: SUMMARY MATRIX & TAKEAWAY -->
+    <!-- SECTION 4: CLASSIC DESIGN HALL OF FAME -->
+    <section id="classics">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">04 / CLASSIC DESIGN ARTIFACTS</span>
+          <h2 class="sec-title">经典设计陈列馆：那些把美学刻进时代的代表作</h2>
+          <p class="sec-subtitle">
+            好的设计语言之所以能穿越几十年，是因为它不断通过标志性的「母体作品」刷新公众心智——从实体按键到屏幕像素，再到线下零售空间。
+          </p>
+        </div>
+      </div>
+
+      <div class="classics-grid">
+        <!-- Classic 1: Apple iPod Click Wheel -->
+        <article class="classic-card">
+          <div class="classic-stage">
+            <span class="classic-year">2001 · 硬件</span>
+            <svg viewBox="0 0 180 150" width="160" height="134" role="img" aria-labelledby="c1-t c1-d">
+              <title id="c1-t">Apple iPod Classic 与 Click Wheel</title>
+              <desc id="c1-d">白色极简矩形机身、上方单色屏与下方标志性同心圆转盘。</desc>
+              <rect x="44" y="8" width="92" height="134" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6" />
+              <rect x="54" y="18" width="72" height="46" rx="4" fill="#E5EEF5" stroke="#CBD5E1" stroke-width="1.2" />
+              <rect x="58" y="24" width="64" height="8" rx="2" fill="#0071E3" opacity="0.85" />
+              <rect x="58" y="36" width="46" height="5" rx="2" fill="#94A3B8" />
+              <rect x="58" y="45" width="38" height="5" rx="2" fill="#CBD5E1" />
+              <!-- Click wheel -->
+              <circle cx="90" cy="102" r="30" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.4" />
+              <circle cx="90" cy="102" r="11" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2" />
+              <text x="90" y="81" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.5" font-weight="600" fill="#6B7280">MENU</text>
+              <text x="90" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" fill="#6B7280">▶❚❚</text>
+            </svg>
+          </div>
+          <div class="classic-body">
+            <span class="classic-brand-tag">APPLE · 极简交互原型</span>
+            <h3>iPod Click Wheel</h3>
+            <p>把当时 MP3 上十几个杂乱按键压缩为一个同心圆转盘，奠定了苹果「少即是多、直觉优先」的软硬交互基因。</p>
+          </div>
+        </article>
+
+        <!-- Classic 2: Apple Dynamic Island -->
+        <article class="classic-card">
+          <div class="classic-stage dark">
+            <span class="classic-year">2022 · 软硬融合</span>
+            <svg viewBox="0 0 220 150" width="200" height="136" role="img" aria-labelledby="c2-t c2-d">
+              <title id="c2-t">Apple 灵动岛 Dynamic Island</title>
+              <desc id="c2-d">顶部药丸状屏幕挖孔通过弹性液态动效展开为实时状态胶囊。</desc>
+              <!-- Phone top bezel -->
+              <path d="M 24 148 L 24 34 Q 24 12 46 12 L 174 12 Q 196 12 196 34 L 196 148" fill="#1C1D22" stroke="#3F424D" stroke-width="2" />
+              <!-- Expanded Dynamic Island -->
+              <rect x="44" y="28" width="132" height="36" rx="18" fill="#000000" stroke="#2D303A" stroke-width="1" />
+              <rect x="54" y="36" width="20" height="20" rx="5" fill="#FF375F" />
+              <rect x="80" y="40" width="46" height="5" rx="2.5" fill="#F4F5F7" />
+              <rect x="80" y="49" width="30" height="4" rx="2" fill="#6B7280" />
+              <!-- Audio waveform bars -->
+              <rect x="148" y="41" width="3" height="10" rx="1.5" fill="#FF375F" />
+              <rect x="154" y="37" width="3" height="18" rx="1.5" fill="#FF6482" />
+              <rect x="160" y="42" width="3" height="8" rx="1.5" fill="#FF375F" />
+              <!-- Morph arrow & compact state below -->
+              <text x="110" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9CA3AF">硬件开孔 → 液态弹簧形变</text>
+              <rect x="74" y="106" width="72" height="20" rx="10" fill="#000000" stroke="#3F424D" />
+              <circle cx="132" cy="116" r="4" fill="#1E293B" stroke="#3B82F6" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="classic-body">
+            <span class="classic-brand-tag">APPLE · 硬件缺陷变美学符号</span>
+            <h3>灵动岛 Dynamic Island</h3>
+            <p>不藏匿前置传感器开孔，而是用弹簧物理让黑色硬件区域“活”起来，成为行业内把软硬边界彻底消融的教科书案例。</p>
+          </div>
+        </article>
+
+        <!-- Classic 3: Apple Store Fifth Avenue -->
+        <article class="classic-card">
+          <div class="classic-stage">
+            <span class="classic-year">2006 · 线下建筑</span>
+            <svg viewBox="0 0 200 150" width="184" height="138" role="img" aria-labelledby="c3-t c3-d">
+              <title id="c3-t">Apple Store 玻璃立方体与极简空间</title>
+              <desc id="c3-d">纽约第五大道全透明结构玻璃立方体与极简对称几何线框。</desc>
+              <!-- Isometric glass cube -->
+              <polygon points="100,16 158,46 158,112 100,140 42,112 42,46" fill="#E0F2FE" fill-opacity="0.38" stroke="#64748B" stroke-width="1.4" />
+              <line x1="100" y1="16" x2="100" y2="82" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="100" y1="82" x2="42" y2="112" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="100" y1="82" x2="158" y2="112" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3" />
+              <!-- Front structural glass panes -->
+              <line x1="100" y1="74" x2="100" y2="140" stroke="#475569" stroke-width="1.4" />
+              <line x1="42" y1="46" x2="100" y2="74" stroke="#475569" stroke-width="1.4" />
+              <line x1="158" y1="46" x2="100" y2="74" stroke="#475569" stroke-width="1.4" />
+              <!-- Hanging luminous center motif -->
+              <circle cx="100" cy="68" r="10" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="classic-body">
+            <span class="classic-brand-tag">APPLE · 空间即界面</span>
+            <h3>第五大道玻璃立方体</h3>
+            <p>把“通透、无多余结构、极致留白”从电脑屏幕搬进城市广场——线下建筑和 macOS 毛玻璃说的是同一种语言。</p>
+          </div>
+        </article>
+
+        <!-- Classic 4: Google Search Homepage -->
+        <article class="classic-card">
+          <div class="classic-stage">
+            <span class="classic-year">1998 · 网页极简</span>
+            <svg viewBox="0 0 220 140" width="200" height="128" role="img" aria-labelledby="c4-t c4-d">
+              <title id="c4-t">Google 极简搜索首页</title>
+              <desc id="c4-d">大面积纯白画布中央的四原色几何圆点与全圆角搜索框。</desc>
+              <rect x="12" y="10" width="196" height="120" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4" />
+              <!-- 4-color brand dots -->
+              <circle cx="86" cy="46" r="6" fill="#4285F4" />
+              <circle cx="102" cy="46" r="6" fill="#EA4335" />
+              <circle cx="118" cy="46" r="6" fill="#FBBC04" />
+              <circle cx="134" cy="46" r="6" fill="#34A853" />
+              <!-- Iconic pill search bar -->
+              <rect x="34" y="66" width="152" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+              <circle cx="48" cy="78" r="4" fill="none" stroke="#94A3B8" stroke-width="1.4" />
+              <line x1="51" y1="81" x2="54" y2="84" stroke="#94A3B8" stroke-width="1.4" />
+              <!-- Two subtle buttons -->
+              <rect x="64" y="100" width="42" height="14" rx="4" fill="#F1F5F9" />
+              <rect x="114" y="100" width="42" height="14" rx="4" fill="#F1F5F9" />
+            </svg>
+          </div>
+          <div class="classic-body">
+            <span class="classic-brand-tag">GOOGLE · 克制的力量</span>
+            <h3>Google Search 纯白首页</h3>
+            <p>在 90 年代门户网站塞满新闻和广告的洪流里，用 90% 纯白留白只放一个输入框，定义了互联网时代“效率美学”的最高标准。</p>
+          </div>
+        </article>
+
+        <!-- Classic 5: Material Design FAB & Cards -->
+        <article class="classic-card">
+          <div class="classic-stage">
+            <span class="classic-year">2014 · 设计语言</span>
+            <svg viewBox="0 0 220 140" width="200" height="128" role="img" aria-labelledby="c5-t c5-d">
+              <title id="c5-t">Google Material Design 卡片与悬浮按钮 FAB</title>
+              <desc id="c5-d">清晰的顶部栏、分层卡片与右下角圆形悬浮操作按钮。</desc>
+              <rect x="26" y="10" width="168" height="120" rx="12" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.4" />
+              <rect x="26" y="10" width="168" height="28" rx="12" fill="#D3E3FD" />
+              <rect x="38" y="48" width="144" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+              <rect x="48" y="57" width="66" height="5" rx="2.5" fill="#1F1F1F" opacity="0.7" />
+              <rect x="48" y="66" width="94" height="4" rx="2" fill="#94A3B8" />
+              <rect x="38" y="86" width="100" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+              <!-- Iconic FAB -->
+              <rect x="150" y="86" width="34" height="34" rx="12" fill="#1A73E8" />
+              <path d="M 167 96 v 14 M 160 103 h 14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="classic-body">
+            <span class="classic-brand-tag">GOOGLE · Z 轴纸张语法</span>
+            <h3>Material 卡片与 FAB 悬浮钮</h3>
+            <p>用“纸张厚度 + 唯一核心操作按钮（FAB）”统一了 Android 与 Web 生态，成为全球数百万应用共同遵循的现代 UI 语法。</p>
+          </div>
+        </article>
+
+        <!-- Classic 6: Google Pixel Camera Bar -->
+        <article class="classic-card">
+          <div class="classic-stage warm">
+            <span class="classic-year">2021 · 硬件辨识</span>
+            <svg viewBox="0 0 200 140" width="184" height="128" role="img" aria-labelledby="c6-t c6-d">
+              <title id="c6-t">Google Pixel 横向胶囊相机岛</title>
+              <desc id="c6-d">莫兰迪柔和机身背板上横贯左右的圆角胶囊相机模组。</desc>
+              <rect x="48" y="10" width="104" height="122" rx="20" fill="#D9E5D6" stroke="#A7BFA3" stroke-width="1.6" />
+              <!-- Iconic Horizontal Camera Pill Bar -->
+              <rect x="54" y="34" width="92" height="28" rx="14" fill="#1F2421" />
+              <circle cx="72" cy="48" r="8" fill="#374151" stroke="#6B7280" stroke-width="1.2" />
+              <circle cx="96" cy="48" r="8" fill="#374151" stroke="#6B7280" stroke-width="1.2" />
+              <circle cx="128" cy="48" r="4" fill="#FEF3C7" />
+              <!-- Minimal G dot -->
+              <circle cx="100" cy="96" r="6" fill="none" stroke="#4B5563" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="classic-body">
+            <span class="classic-brand-tag">GOOGLE · 几何胶囊硬件化</span>
+            <h3>Pixel 横向胶囊相机岛</h3>
+            <p>将 Material You 的「圆角胶囊（Pill）」直接实体化为手机背面横贯的镜头模组，哪怕十米开外也能一眼与 iPhone 浴霸区分开。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OTHER ICONIC BRANDS (ONLINE + OFFLINE) -->
+    <section id="other-brands">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">05 / BEYOND APPLE &amp; GOOGLE</span>
+          <h2 class="sec-title">不止苹果和谷歌：5 个线上线下「一眼封神」的美学品牌</h2>
+          <p class="sec-subtitle">
+            真正顶级的品牌美学横跨工业制造、线下零售、香氛空间与纯软件科技。点选下方维度，拆解 5 套截然不同却同样高度统一的美学语言。
+          </p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="按媒介类型筛选品牌">
+          <button class="filter-pill active" type="button" data-filter="all">全部 (5)</button>
+          <button class="filter-pill" type="button" data-filter="offline">线下实体</button>
+          <button class="filter-pill" type="button" data-filter="hybrid">软硬一体</button>
+          <button class="filter-pill" type="button" data-filter="online">线上数字</button>
+        </div>
+      </div>
+
+      <div class="atlas-grid" id="atlasGrid">
+
+        <!-- BRAND 1: BRAUN -->
+        <article class="atlas-card" data-category="offline">
+          <div class="atlas-visual" style="background: #EFEFEF;">
+            <span class="atlas-type-badge">线下工业 · 苹果的精神导师</span>
+            <!-- Iconic Braun ET66 Calculator SVG -->
+            <svg viewBox="0 0 240 176" width="220" height="162" role="img" aria-labelledby="b1-t b1-d">
+              <title id="b1-t">Braun ET66 经典计算器标本</title>
+              <desc id="b1-d">哑光深灰机身、精密圆形凸起按键矩阵，配绿色、黄色、红色功能色点。</desc>
+              <rect x="52" y="8" width="136" height="160" rx="10" fill="#2A2C30" stroke="#18191C" stroke-width="1.5" />
+              <!-- LCD Display -->
+              <rect x="64" y="20" width="112" height="28" rx="3" fill="#8C9B85" />
+              <text x="168" y="39" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#1F291E">1987.0</text>
+              <!-- Speaker/dot row -->
+              <text x="64" y="61" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.2" fill="#D1D5DB">BRAUN</text>
+              <!-- Circular buttons grid (4x4) -->
+              <!-- Row 1 -->
+              <circle cx="76" cy="80" r="9" fill="#4B4F56" />
+              <circle cx="105" cy="80" r="9" fill="#4B4F56" />
+              <circle cx="134" cy="80" r="9" fill="#4B4F56" />
+              <circle cx="163" cy="80" r="9" fill="#7D5B3E" />
+              <!-- Row 2 -->
+              <circle cx="76" cy="105" r="9" fill="#3D4046" />
+              <circle cx="105" cy="105" r="9" fill="#3D4046" />
+              <circle cx="134" cy="105" r="9" fill="#3D4046" />
+              <circle cx="163" cy="105" r="9" fill="#7D5B3E" />
+              <!-- Row 3 -->
+              <circle cx="76" cy="130" r="9" fill="#3D4046" />
+              <circle cx="105" cy="130" r="9" fill="#3D4046" />
+              <circle cx="134" cy="130" r="9" fill="#3D4046" />
+              <circle cx="163" cy="130" r="9" fill="#D99B26" />
+              <!-- Row 4: Iconic functional color coding -->
+              <circle cx="76" cy="153" r="9" fill="#2F855A" />
+              <circle cx="105" cy="153" r="9" fill="#3D4046" />
+              <circle cx="134" cy="153" r="9" fill="#C53030" />
+              <circle cx="163" cy="153" r="9" fill="#D99B26" />
+            </svg>
+          </div>
+          <div class="atlas-content">
+            <div class="atlas-head">
+              <h3>Braun 博朗</h3>
+              <span class="atlas-motto">Less, but better</span>
+            </div>
+            <p class="atlas-desc">
+              Dieter Rams 确立的德意志功能主义巅峰。乔纳森·艾夫曾公开致敬：iOS 第一代计算器直接沿用了博朗 ET66 的布局与色彩语义。
+            </p>
+            <div class="dna-chips">
+              <span class="dna-chip">冷灰/哑黑中性机身</span>
+              <span class="dna-chip">功能导向红绿黄圆点</span>
+              <span class="dna-chip">极简圆孔矩阵</span>
+              <span class="dna-chip">无衬线精密刻度</span>
+            </div>
+            <div class="swatch-strip">
+              <span class="swatch-dot" style="background:#2A2C30;"></span>
+              <span class="swatch-dot" style="background:#E5E5E5;"></span>
+              <span class="swatch-dot" style="background:#2F855A;"></span>
+              <span class="swatch-dot" style="background:#D99B26;"></span>
+              <span class="swatch-dot" style="background:#C53030;"></span>
+              <span>代表作：ET66 计算器 · T3 收音机 · SK4 唱片机</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BRAND 2: MUJI -->
+        <article class="atlas-card" data-category="offline">
+          <div class="atlas-visual" style="background: #F4EFE6;">
+            <span class="atlas-type-badge">线下零售 · 东方空性美学</span>
+            <!-- Iconic MUJI Wall-mounted CD Player + Kraft Tag SVG -->
+            <svg viewBox="0 0 260 176" width="240" height="162" role="img" aria-labelledby="b2-t b2-d">
+              <title id="b2-t">MUJI 壁挂式 CD 播放器与牛皮纸吊牌</title>
+              <desc id="b2-d">深泽直人设计的方形纯白壁挂 CD 机配垂下拉绳开关，右侧为无印良品标志性牛皮纸与赭红标签。</desc>
+              <!-- Wall-mounted CD player -->
+              <rect x="24" y="20" width="110" height="110" rx="8" fill="#FFFFFF" stroke="#DCD6CC" stroke-width="1.6" />
+              <circle cx="79" cy="75" r="38" fill="#F8F8F7" stroke="#E5E1D8" stroke-width="1.4" />
+              <circle cx="79" cy="75" r="10" fill="#E5E1D8" />
+              <circle cx="79" cy="75" r="4" fill="#FFFFFF" />
+              <!-- Pull cord switch -->
+              <line x1="79" y1="130" x2="79" y2="168" stroke="#9A948A" stroke-width="1.6" />
+              <rect x="75" y="156" width="8" height="12" rx="4" fill="#FFFFFF" stroke="#9A948A" />
+              <!-- Kraft paper price tag -->
+              <rect x="162" y="28" width="76" height="118" rx="4" fill="#D5BC9B" stroke="#BC9F7B" stroke-width="1.2" />
+              <circle cx="200" cy="40" r="4" fill="#F4EFE6" stroke="#BC9F7B" />
+              <rect x="174" y="58" width="52" height="18" fill="#7F0019" />
+              <text x="200" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">MUJI</text>
+              <line x1="174" y1="90" x2="226" y2="90" stroke="#A68A68" stroke-width="1" />
+              <rect x="174" y="100" width="38" height="4" rx="1" fill="#5C4B37" opacity="0.7" />
+              <rect x="174" y="110" width="50" height="4" rx="1" fill="#5C4B37" opacity="0.45" />
+              <text x="200" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#3E3224">¥ 890</text>
+            </svg>
+          </div>
+          <div class="atlas-content">
+            <div class="atlas-head">
+              <h3>MUJI 无印良品</h3>
+              <span class="atlas-motto">Emptiness · 这样就好</span>
+            </div>
+            <p class="atlas-desc">
+              用“无品牌”做出最强品牌感。原研哉与深泽直人去掉所有表面纹饰，靠材料本色（原木、牛皮纸、磨砂亚克力）与统一收纳模数建立极强秩序感。
+            </p>
+            <div class="dna-chips">
+              <span class="dna-chip">未漂白牛皮纸色</span>
+              <span class="dna-chip">赭红唯一印章 #7F0019</span>
+              <span class="dna-chip">克制模数化收纳</span>
+              <span class="dna-chip">直觉式无意识设计</span>
+            </div>
+            <div class="swatch-strip">
+              <span class="swatch-dot" style="background:#FFFFFF;"></span>
+              <span class="swatch-dot" style="background:#D5BC9B;"></span>
+              <span class="swatch-dot" style="background:#7F0019;"></span>
+              <span class="swatch-dot" style="background:#4A4640;"></span>
+              <span>代表作：壁挂 CD 机 · 牛皮纸吊牌 · 透明收纳盒</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BRAND 3: NOTHING -->
+        <article class="atlas-card" data-category="hybrid">
+          <div class="atlas-visual" style="background: #121316;">
+            <span class="atlas-type-badge" style="background: rgba(255,255,255,0.1); color: #F4F5F7; border-color: rgba(255,255,255,0.18);">软硬一体 · 透明机械赛博</span>
+            <!-- Iconic Nothing Phone Back + Glyph + Red Dot SVG -->
+            <svg viewBox="0 0 240 176" width="220" height="162" role="img" aria-labelledby="b3-t b3-d">
+              <title id="b3-t">Nothing 透明背板与 Glyph 灯带设计</title>
+              <desc id="b3-d">半透明机身展现无线充电线圈、白色 Glyph LED 灯带与标志性小红点。</desc>
+              <rect x="64" y="10" width="112" height="156" rx="20" fill="#1B1D22" stroke="#4B5563" stroke-width="1.6" />
+              <!-- Internal mechanical plates -->
+              <rect x="74" y="22" width="32" height="46" rx="14" fill="#272A32" stroke="#3F4451" />
+              <circle cx="90" cy="36" r="7" fill="#0F1115" stroke="#6B7280" />
+              <circle cx="90" cy="54" r="7" fill="#0F1115" stroke="#6B7280" />
+              <!-- Iconic Glowing White Glyph Ring -->
+              <path d="M 120 62 A 28 28 0 1 1 96 104" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="120" y1="124" x2="120" y2="146" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+              <circle cx="120" cy="154" r="2.5" fill="#FFFFFF" />
+              <!-- Iconic Red Dot -->
+              <circle cx="154" cy="32" r="4.5" fill="#D71921" />
+              <!-- Dot-matrix style time caption -->
+              <text x="120" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#E5E7EB">10:09</text>
+            </svg>
+          </div>
+          <div class="atlas-content">
+            <div class="atlas-head">
+              <h3>Nothing</h3>
+              <span class="atlas-motto">Tech Made Playful</span>
+            </div>
+            <p class="atlas-desc">
+              在千篇一律的黑砖手机市场里，用「透明工艺 + 点阵字体 + Glyph 白光灯带 + 唯一红点」打出 100% 辨识度，软件桌面组件与硬件结构完全同构。
+            </p>
+            <div class="dna-chips">
+              <span class="dna-chip">点阵像素字体（NDot）</span>
+              <span class="dna-chip">透明机械排线</span>
+              <span class="dna-chip">黑白画布 + 唯一红点</span>
+              <span class="dna-chip">Glyph 白色灯语</span>
+            </div>
+            <div class="swatch-strip">
+              <span class="swatch-dot" style="background:#121316;"></span>
+              <span class="swatch-dot" style="background:#FFFFFF;"></span>
+              <span class="swatch-dot" style="background:#D71921;"></span>
+              <span class="swatch-dot" style="background:#9CA3AF;"></span>
+              <span>代表作：Phone (1)/(2) · Ear (1) · Nothing OS 点阵组件</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BRAND 4: AESOP -->
+        <article class="atlas-card" data-category="offline">
+          <div class="atlas-visual" style="background: #F6F3EC;">
+            <span class="atlas-type-badge">线下空间/包装 · 知识分子药房</span>
+            <!-- Iconic Aesop Amber Bottle SVG -->
+            <svg viewBox="0 0 220 176" width="204" height="162" role="img" aria-labelledby="b4-t b4-d">
+              <title id="b4-t">Aesop 琥珀玻璃瓶与精密文字标签</title>
+              <desc id="b4-d">深琥珀色玻璃泵头瓶身搭配奶油米白纯文字排版标签与极细分割线。</desc>
+              <!-- Pump nozzle -->
+              <path d="M 104 20 L 128 20 L 128 26 L 114 26 L 114 38 L 106 38 L 106 26 L 104 26 Z" fill="#1F1D1B" />
+              <rect x="98" y="38" width="24" height="10" rx="2" fill="#2A2724" />
+              <!-- Amber Glass Bottle -->
+              <path d="M 86 58 Q 86 48 98 48 L 122 48 Q 134 48 134 58 L 140 72 L 140 160 Q 140 166 134 166 L 86 166 Q 80 166 80 160 L 80 72 Z"
+                    fill="#5C3216" stroke="#3D1F0C" stroke-width="1.4" />
+              <!-- Glass specular streak -->
+              <rect x="85" y="72" width="5" height="86" rx="2" fill="#9A5B2C" opacity="0.45" />
+              <!-- Iconic Cream Typography Label -->
+              <rect x="82" y="78" width="56" height="76" fill="#F4EFE4" />
+              <rect x="82" y="78" width="12" height="76" fill="#272420" />
+              <text x="100" y="92" font-family="Instrument Serif, Georgia, serif" font-size="11" fill="#1F1D1B">Aesop.</text>
+              <line x1="99" y1="97" x2="133" y2="97" stroke="#272420" stroke-width="0.8" />
+              <rect x="99" y="103" width="32" height="3" fill="#272420" />
+              <rect x="99" y="109" width="26" height="2" fill="#6B655D" />
+              <rect x="99" y="114" width="30" height="2" fill="#6B655D" />
+              <line x1="99" y1="124" x2="133" y2="124" stroke="#B8B0A4" stroke-width="0.6" />
+              <rect x="99" y="130" width="28" height="2" fill="#8C857B" />
+              <rect x="99" y="135" width="22" height="2" fill="#8C857B" />
+              <text x="99" y="148" font-family="JetBrains Mono, monospace" font-size="6" fill="#524D47">500 mL e</text>
+            </svg>
+          </div>
+          <div class="atlas-content">
+            <div class="atlas-head">
+              <h3>Aesop 伊索</h3>
+              <span class="atlas-motto">Intellectual Apothecary</span>
+            </div>
+            <p class="atlas-desc">
+              包装极端统一、门店“一店一建筑”的反差奇迹。瓶身拒绝任何花哨插图，仅靠琥珀玻璃 + 奶油米白 + 书籍封面级精密文字排版，就让所有洗手台自带高级滤镜。
+            </p>
+            <div class="dna-chips">
+              <span class="dna-chip">琥珀防光玻璃瓶</span>
+              <span class="dna-chip">纯文字精密层级标签</span>
+              <span class="dna-chip">无插图极细分割线</span>
+              <span class="dna-chip">在地建筑美学空间</span>
+            </div>
+            <div class="swatch-strip">
+              <span class="swatch-dot" style="background:#5C3216;"></span>
+              <span class="swatch-dot" style="background:#F4EFE4;"></span>
+              <span class="swatch-dot" style="background:#272420;"></span>
+              <span class="swatch-dot" style="background:#9A5B2C;"></span>
+              <span>代表作：赋活芳香洗手液 · 全球概念门店</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BRAND 5: STRIPE (WIDE FEATURED) -->
+        <article class="atlas-card wide" data-category="online">
+          <div class="atlas-visual" style="background: #0A2540;">
+            <span class="atlas-type-badge" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">线上数字 · 科技官网审美标杆</span>
+            <!-- Iconic Stripe Mesh Gradient + Floating Micro UI + Code SVG -->
+            <svg viewBox="0 0 360 190" width="340" height="180" role="img" aria-labelledby="b5-t b5-d">
+              <title id="b5-t">Stripe 斜切极光流体渐变与悬浮精密 UI</title>
+              <desc id="b5-d">斜切极光流体渐变背景上叠加精密白色支付微卡片与深色等宽代码片段。</desc>
+              <defs>
+                <linearGradient id="stripe-mesh" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#635BFF" />
+                  <stop offset="45%" stop-color="#00D4FF" />
+                  <stop offset="80%" stop-color="#FF7A59" />
+                  <stop offset="100%" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <!-- Slanted Aurora Mesh Backdrop -->
+              <polygon points="10,44 350,12 350,146 10,178" fill="url(#stripe-mesh)" opacity="0.9" />
+              <!-- Floating Crisp Checkout Card -->
+              <rect x="34" y="42" width="156" height="114" rx="10" fill="#FFFFFF" />
+              <rect x="48" y="56" width="52" height="7" rx="3.5" fill="#0A2540" />
+              <rect x="48" y="72" width="128" height="22" rx="5" fill="#F6F9FC" stroke="#E2E8F0" />
+              <text x="56" y="86" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#425466">4242 •••• 4242</text>
+              <rect x="48" y="102" width="60" height="18" rx="5" fill="#F6F9FC" stroke="#E2E8F0" />
+              <rect x="116" y="102" width="60" height="18" rx="5" fill="#F6F9FC" stroke="#E2E8F0" />
+              <rect x="48" y="128" width="128" height="18" rx="5" fill="#635BFF" />
+              <text x="112" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#FFFFFF">Pay $49.00</text>
+              <!-- Floating Dark Code Card -->
+              <rect x="176" y="70" width="154" height="94" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+              <text x="190" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">const</text>
+              <text x="220" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#F8FAFC">intent = await</text>
+              <text x="190" y="108" font-family="JetBrains Mono, monospace" font-size="8" fill="#A5B4FC">stripe.paymentIntents</text>
+              <text x="198" y="124" font-family="JetBrains Mono, monospace" font-size="8" fill="#34D399">.create({ amount: 4900 })</text>
+              <rect x="190" y="138" width="68" height="14" rx="4" fill="#1E293B" />
+              <text x="224" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#34D399">200 OK · 42ms</text>
+            </svg>
+          </div>
+          <div class="atlas-content">
+            <div class="atlas-head">
+              <h3>Stripe</h3>
+              <span class="atlas-motto">Precision Meets Fluidity</span>
+            </div>
+            <p class="atlas-desc">
+              把枯燥的金融底层 API 做成了硅谷过去十年最具影响力的数字视觉语言：斜切动态极光渐变（Mesh Gradient）+ 真实可交互的微缩产品卡片 + 极高信噪比的开发者文档排印，让人一眼感受到“既前沿又极其可靠”。
+            </p>
+            <div class="dna-chips">
+              <span class="dna-chip">斜切 Mesh 极光渐变</span>
+              <span class="dna-chip">深靛蓝底色 #0A2540</span>
+              <span class="dna-chip">电光紫主色 #635BFF</span>
+              <span class="dna-chip">悬浮真实 UI × 代码混排</span>
+            </div>
+            <div class="swatch-strip">
+              <span class="swatch-dot" style="background:#0A2540;"></span>
+              <span class="swatch-dot" style="background:#635BFF;"></span>
+              <span class="swatch-dot" style="background:#00D4FF;"></span>
+              <span class="swatch-dot" style="background:#F6F9FC;"></span>
+              <span>代表作：Stripe.com 官网 · 开发者文档 · Checkout 卡片</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: SUMMARY MATRIX & TAKEAWAY -->
     <section id="matrix">
       <div class="sec-header">
         <div>
-          <span class="sec-num">04 / SYNTHESIS &amp; PLAYBOOK</span>
+          <span class="sec-num">06 / SYNTHESIS &amp; PLAYBOOK</span>
           <h2 class="sec-title">一张表总览双巨头美学密码，以及我们能抄走的 4 条作业</h2>
           <p class="sec-subtitle">
             好的设计语言不是“好看的元素堆砌”，而是<strong>做减法后的高度一致</strong>。以下是完整对照与任何团队都能直接落地的建系方法。
@@ -1705,6 +2429,21 @@
     const motionStage = document.getElementById('motionStage');
     motionBtn.addEventListener('click', () => {
       motionStage.classList.toggle('motion-active');
+    });
+
+    // 4. Cross-Industry Brand Atlas Filter
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const atlasCards = document.querySelectorAll('.atlas-card');
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.dataset.filter;
+        filterPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        atlasCards.forEach((card) => {
+          const match = target === 'all' || card.dataset.category === target;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
     });
   </script>
 </body>
