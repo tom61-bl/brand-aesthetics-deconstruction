@@ -1,0 +1,66 @@
+/* ==========================================================================
+   ISSUE 04 · BRAND AESTHETICS DECONSTRUCTION
+   Curatorial Design Monograph & Architectural Blueprint Token System
+   ========================================================================== */
+
+:root {
+  /* Drafting Vellum & Archival Paper Surfaces */
+  --paper-vellum: #F4F0E6;
+  --paper-plate: #FBF9F3;
+  --paper-well: #EAE4D6;
+  --paper-tint: #EFEAD9;
+
+  /* Archival Carbon Ink Hierarchy */
+  --ink: #16171A;
+  --ink-secondary: #45443F;
+  --ink-muted: #706D65;
+
+  /* Architectural Drafting Rules */
+  --rule: #D6CFC0;
+  --rule-strong: #B5AC99;
+  --rule-faint: rgba(22, 23, 26, 0.07);
+
+  /* Blueprint Callout Inks */
+  --vermilion: #D63A2F;
+  --vermilion-soft: rgba(214, 58, 47, 0.10);
+  --vermilion-line: rgba(214, 58, 47, 0.78);
+  --blueprint-cyan: #0B6E99;
+  --blueprint-cyan-soft: rgba(11, 110, 153, 0.11);
+  --blueprint-navy: #0D2134;
+  --ok-green: #1E7A46;
+
+  /* Reference Brand Tokens */
+  --apple-accent: #0071E3;
+  --apple-bg: #F5F5F7;
+  --apple-ink: #1D1D1F;
+
+  --google-blue: #1A73E8;
+  --google-red: #EA4335;
+  --google-yellow: #FBBC04;
+  --google-green: #34A853;
+
+  /* Dynamic Material You HCT Demo Tokens (Mutable via JS) */
+  --m3-primary: #0B57D0;
+  --m3-on-primary: #FFFFFF;
+  --m3-container: #D3E3FD;
+  --m3-on-container: #041E49;
+  --m3-surface-1: #F0F4F9;
+  --m3-surface-2: #E9EEF6;
+  --m3-surface-3: #DDE3EA;
+
+  /* Editorial & Technical Typography */
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  --font-geo: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Layout Rhythm */
+  --max-w: 1180px;
+  --gutter: 24px;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 16px;
+  }
+}

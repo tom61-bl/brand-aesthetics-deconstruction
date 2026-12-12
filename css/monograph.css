@@ -1,0 +1,1041 @@
+/* ==========================================================================
+   CURATORIAL MONOGRAPH LAYOUT, SERIES EYEBROW & EDITORIAL PLATES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper-vellum);
+  background-image:
+    linear-gradient(to right, rgba(22, 23, 26, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 23, 26, 0.028) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Unified Visual Atlas Series Eyebrow
+   -------------------------------------------------------------------------- */
+.series-eyebrow {
+  background: var(--ink);
+  color: #EAE5D9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.series-eyebrow-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 7px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.series-home {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11.5px;
+  color: #FBF9F3;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.series-home::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--vermilion);
+  display: inline-block;
+}
+
+.series-home:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.series-issues {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.series-issues a {
+  text-decoration: none;
+  color: #B9B3A6;
+  padding: 3px 7px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  transition: color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.series-issues a:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.series-issues a[aria-current="page"] {
+  color: #FFFFFF;
+  background: var(--vermilion);
+  font-weight: 600;
+}
+
+.series-sep {
+  color: rgba(255, 255, 255, 0.24);
+  font-size: 11px;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Monograph Sticky Folio Navigation
+   -------------------------------------------------------------------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(244, 240, 230, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.issue-stamp {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border: 1px solid var(--vermilion);
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-width: 100%;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-links a {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 3px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+/* --------------------------------------------------------------------------
+   3. Monograph Container & Folio Masthead (Hero)
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero {
+  padding: 44px 0 40px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+
+.folio-meta-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.folio-meta-strip .vermilion-tag {
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 4.3vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero h1 .serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--vermilion);
+  font-size: 1.08em;
+  letter-spacing: 0;
+  padding: 0 2px;
+}
+
+.hero-lead {
+  font-size: 16px;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  margin: 0 0 22px;
+  line-height: 1.7;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-draft-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--vermilion);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--vermilion);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-draft-primary:hover {
+  background: #B92E24;
+}
+
+.btn-draft-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--paper-plate);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-draft-ghost:hover {
+  border-color: var(--ink);
+  background: #FFFFFF;
+}
+
+/* Monograph Masthead Spec Box */
+.hero-spec-sheet {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  position: relative;
+  padding: 20px 22px;
+}
+
+.hero-spec-sheet::before {
+  content: "MONOGRAPH SPEC // 04";
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  background: var(--paper-vellum);
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.spec-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.spec-col {
+  padding-left: 10px;
+  border-left: 2px solid var(--ink);
+}
+
+.spec-col.cyan-col {
+  border-left-color: var(--blueprint-cyan);
+}
+
+.meta-col-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-col-desc {
+  font-size: 12.8px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.spec-sheet-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Sections & Editorial Plate Headers
+   -------------------------------------------------------------------------- */
+section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+.sec-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vermilion);
+  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sec-num::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--vermilion);
+  display: inline-block;
+}
+
+.sec-title {
+  margin: 0;
+  font-size: clamp(23px, 2.7vw, 31px);
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sec-subtitle {
+  margin: 10px 0 0;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Blueprint Toggle & Pill Controls */
+.toggle-btn {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--paper-plate);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle-btn::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.toggle-btn:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.toggle-btn[aria-pressed="true"] {
+  background: var(--vermilion);
+  color: #FFFFFF;
+  border-color: var(--vermilion);
+}
+
+.toggle-btn[aria-pressed="true"]::before {
+  background: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   5. Architecture Diagram & Four-Layer Pillars
+   -------------------------------------------------------------------------- */
+.diagram-wrap {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  padding: 20px;
+  overflow-x: auto;
+  position: relative;
+}
+
+.diagram-wrap svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.pillar-card {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  padding: 22px 24px;
+}
+
+.pillar-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--vermilion);
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.pillar-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--ink-secondary);
+}
+
+.pillar-split {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 12.8px;
+}
+
+.pillar-split strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.pillar-split span {
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   6. Six Visual Recognition Layers (Monograph Plates)
+   -------------------------------------------------------------------------- */
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.layer-item {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.layer-copy {
+  padding: 26px 28px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.layer-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blueprint-cyan);
+  margin-bottom: 6px;
+}
+
+.layer-copy h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.layer-why {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  margin: 0 0 16px;
+}
+
+.layer-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brand-point {
+  padding: 11px 14px;
+  border-left: 2px solid var(--rule-strong);
+  background: var(--paper-vellum);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.brand-point.apple-pt {
+  border-left-color: var(--ink);
+}
+
+.brand-point.google-pt {
+  border-left-color: var(--blueprint-cyan);
+}
+
+.brand-point strong {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12.8px;
+}
+
+.layer-visual {
+  padding: 22px 26px;
+  background:
+    radial-gradient(rgba(22, 23, 26, 0.08) 1px, transparent 1px),
+    #F8F5EC;
+  background-size: 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Color Proportion Interactive Bar */
+.color-proportion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prop-row-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.prop-bar {
+  height: 36px;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  border: 1px solid var(--rule-strong);
+}
+
+.prop-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  transition: background 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.seed-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.seed-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.seed-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.seed-btn:hover {
+  transform: scale(1.08);
+}
+
+.seed-btn.active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper-plate) inset;
+}
+
+/* Motion Physics Lab (GPU transform only) */
+.motion-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.motion-track-box {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule);
+  padding: 12px 14px;
+}
+
+.motion-track-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.motion-rail {
+  height: 36px;
+  background: var(--paper-well);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  position: relative;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.motion-puck {
+  width: 68px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.puck-apple {
+  background: #1D1D1F;
+  border-radius: 8px;
+  transition: transform 0.72s cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+
+.puck-google {
+  background: var(--m3-primary);
+  border-radius: 999px;
+  transition: transform 0.56s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+}
+
+.motion-active .motion-puck {
+  transform: translate3d(var(--puck-travel, 210px), 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   7. Classic Design Artifacts Hall of Fame
+   -------------------------------------------------------------------------- */
+.classics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.classic-card {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.classic-stage {
+  height: 204px;
+  background: var(--paper-well);
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.classic-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.classic-stage.contain img {
+  object-fit: contain;
+  padding: 14px;
+  background: #FFFFFF;
+}
+
+.classic-stage.dark {
+  background: #111215;
+}
+
+.classic-year {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  background: rgba(251, 249, 243, 0.92);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+
+.classic-stage.dark .classic-year {
+  background: rgba(22, 23, 26, 0.82);
+  color: #E5E7EB;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.classic-body {
+  padding: 16px 18px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.classic-brand-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.classic-body h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.classic-body p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   8. Synthesis Matrix & Takeaway Footer
+   -------------------------------------------------------------------------- */
+.matrix-wrap {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 540px;
+}
+
+th,
+td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+th {
+  background: var(--paper-well);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.takeaway-card {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--vermilion);
+  padding: 16px 18px;
+}
+
+.takeaway-step {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--vermilion);
+  margin-bottom: 4px;
+}
+
+.takeaway-card h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.takeaway-card p {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-secondary);
+}
+
+footer {
+  padding: 32px 0 52px;
+  border-top: 2px solid var(--ink);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Breakpoints & 390px Mobile Discipline
+   -------------------------------------------------------------------------- */
+@media (max-width: 920px) {
+  .hero-grid,
+  .sec-header,
+  .pillars-grid,
+  .layer-item,
+  .classics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-copy {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .takeaway-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .series-eyebrow-inner {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .series-issues {
+    gap: 2px;
+  }
+
+  .series-issues a {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+
+  .topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero {
+    padding: 28px 0 28px;
+  }
+
+  .spec-pair-grid,
+  .pillar-split,
+  .takeaway-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-copy,
+  .layer-visual {
+    padding: 18px 16px;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

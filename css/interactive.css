@@ -1,0 +1,1428 @@
+/* ==========================================================================
+   INTERACTIVE LABS: BLIND A/B PIXEL-EYE QUIZ, TRUE SVG BLUEPRINT X-RAY,
+   CROSS-INDUSTRY ATLAS, CAD PARAMETER MIXER, MORPH LAB & DIY BUILDER
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. True On-Card Architectural SVG Blueprint X-Ray Overlay
+   -------------------------------------------------------------------------- */
+.xray-host {
+  position: relative;
+}
+
+.xray-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 24;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  overflow: visible;
+}
+
+.xray-host[data-xray="on"] .xray-svg-layer {
+  opacity: 1;
+}
+
+.xray-host[data-xray="on"] {
+  background-image:
+    linear-gradient(to right, rgba(11, 110, 153, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 110, 153, 0.08) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+.xray-spec-readout {
+  margin-top: 14px;
+  width: 100%;
+  max-width: 356px;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  background: var(--blueprint-navy);
+  color: #E8F1F8;
+  padding: 10px 12px;
+  border: 1px solid var(--blueprint-cyan);
+  font-family: var(--font-mono);
+  z-index: 26;
+  position: relative;
+}
+
+.xray-host[data-xray="on"] .xray-spec-readout {
+  display: flex;
+}
+
+.xray-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+  padding-bottom: 3px;
+}
+
+.xray-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.xray-key {
+  color: #7CC4E4;
+  flex-shrink: 0;
+}
+
+.xray-val-bad {
+  color: #FF8B82;
+}
+
+.xray-val-good {
+  color: #7EE2A8;
+}
+
+/* --------------------------------------------------------------------------
+   2. Section 01: Interactive Blind A/B Pixel-Eye Quiz & Dual Specimen Deck
+   -------------------------------------------------------------------------- */
+.lab-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mode-tab {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-vellum);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.mode-tab.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+/* Quiz HUD Bar */
+.quiz-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--vermilion);
+  margin-bottom: 18px;
+}
+
+.quiz-prompt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quiz-round-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.quiz-hint {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-secondary);
+}
+
+.quiz-progress-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.quiz-dot {
+  width: 22px;
+  height: 7px;
+  background: var(--paper-well);
+  border: 1px solid var(--rule-strong);
+}
+
+.quiz-dot.current {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.quiz-dot.pass {
+  background: var(--ok-green);
+  border-color: var(--ok-green);
+}
+
+.quiz-dot.fail {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.quiz-score-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--paper-vellum);
+  border: 1px solid var(--rule-strong);
+}
+
+/* Blind Grid & Specimen Frames */
+.blind-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.specimen-frame {
+  position: relative;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-plate);
+  overflow: hidden;
+  padding: 46px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 368px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.specimen-frame.quiz-pickable {
+  cursor: pointer;
+}
+
+.specimen-frame.quiz-pickable:hover {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 1px var(--vermilion) inset;
+}
+
+.specimen-frame.picked-correct {
+  border-color: var(--ok-green);
+  box-shadow: 0 0 0 2px var(--ok-green) inset;
+}
+
+.specimen-frame.picked-wrong {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 2px var(--vermilion) inset;
+}
+
+.specimen-badge {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 26;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  background: rgba(251, 249, 243, 0.94);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+
+.specimen-badge.badge-authentic {
+  background: #E8F6EE;
+  border-color: var(--ok-green);
+  color: var(--ok-green);
+}
+
+.specimen-badge.badge-impostor {
+  background: #FCECEB;
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.pick-cta-chip {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 26;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--ink);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Stage Backdrops */
+.stage-neutral-light {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 113, 227, 0.16), transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(120, 110, 210, 0.14), transparent 50%),
+    linear-gradient(145deg, #E8ECF2 0%, #F4F5F7 55%, #E4E8F0 100%);
+}
+
+.stage-dark-desk {
+  background: #0B0C0F;
+}
+
+.stage-braun-studio {
+  background: #DCDAD3;
+}
+
+.stage-te-bench {
+  background: #CECDC7;
+}
+
+.stage-stripe-slate {
+  background: #F6F9FC;
+}
+
+.apple-stage {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(0, 113, 227, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(175, 82, 222, 0.18), transparent 48%),
+    linear-gradient(145deg, #EAECEF 0%, #F5F5F7 55%, #E3E7F0 100%);
+}
+
+.google-stage {
+  background: #FFFFFF;
+  background-image: radial-gradient(#DCE2EC 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Quiz Verdict Panel */
+.quiz-verdict {
+  margin-top: 18px;
+  padding: 18px 20px;
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--blueprint-cyan);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.quiz-verdict.visible {
+  display: flex;
+}
+
+.quiz-verdict.is-correct {
+  border-left-color: var(--ok-green);
+}
+
+.quiz-verdict.is-wrong {
+  border-left-color: var(--vermilion);
+}
+
+.verdict-body {
+  flex: 1;
+  min-width: 240px;
+}
+
+.verdict-head {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.verdict-proof {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Viral Shareable Score Card ("审美像素眼盲测成绩单") */
+.scorecard-panel {
+  margin-top: 22px;
+  display: none;
+  background: var(--paper-plate);
+  border: 2px solid var(--ink);
+  padding: 24px;
+}
+
+.scorecard-panel.visible {
+  display: block;
+}
+
+.scorecard-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.certificate-card {
+  background: #14161A;
+  color: #F4F0E6;
+  border: 1px solid #323640;
+  padding: 22px 24px;
+  position: relative;
+  font-family: var(--font-sans);
+}
+
+.certificate-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(214, 58, 47, 0.45);
+  pointer-events: none;
+}
+
+.cert-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #A09D95;
+  margin-bottom: 12px;
+}
+
+.cert-stamp {
+  color: #FF6B60;
+  border: 1px solid #D63A2F;
+  padding: 1px 6px;
+}
+
+.cert-rank {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.cert-roast {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #C7C3B8;
+}
+
+.cert-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 12px;
+}
+
+.cert-metric-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.cert-metric-lbl {
+  font-size: 11px;
+  color: #9A978F;
+}
+
+.cert-rounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.cert-round-tag {
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cert-round-tag.ok {
+  color: #7EE2A8;
+  border-color: rgba(126, 226, 168, 0.35);
+}
+
+.cert-round-tag.no {
+  color: #FF8B82;
+  border-color: rgba(255, 139, 130, 0.35);
+}
+
+.scorecard-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.share-snippet-box {
+  background: var(--paper-vellum);
+  border: 1px solid var(--rule-strong);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.scorecard-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Authentic vs Impostor Specimen Component Styles (5 Blind Rounds + Dual)
+   -------------------------------------------------------------------------- */
+.quiz-specimen-card {
+  width: 100%;
+  max-width: 326px;
+  position: relative;
+  z-index: 5;
+  text-align: left;
+}
+
+/* Apple Authentic vs Impostor */
+.card-apple {
+  width: 100%;
+  max-width: 326px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  padding: 14px;
+  color: #1D1D1F;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans SC', sans-serif;
+}
+
+.card-apple-inner {
+  padding: 6px;
+}
+
+.card-apple-fake {
+  width: 100%;
+  max-width: 326px;
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 24px;
+  border: 1px solid #D4D8E0;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  padding: 16px;
+  color: #22252A;
+  position: relative;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+}
+
+.card-apple-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.card-apple-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #389BFF 0%, #0071E3 100%);
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.card-apple-fake .card-apple-icon {
+  border-radius: 20px;
+  background: #1B78F2;
+  box-shadow: 0 4px 10px rgba(27, 120, 242, 0.4);
+}
+
+.card-apple-temp {
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.card-apple-fake .card-apple-temp {
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.card-apple-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 2px;
+}
+
+.card-apple-sub {
+  font-size: 13px;
+  color: #6E6E73;
+  margin: 0 0 16px;
+}
+
+.card-apple-slider {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  position: relative;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.card-apple-slider-fill {
+  width: 68%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5AC8FA, #0071E3);
+}
+
+.card-apple-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: none;
+  background: #0071E3;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.card-apple-fake .card-apple-btn {
+  border-radius: 22px;
+  background: linear-gradient(90deg, #2563EB, #3B82F6);
+  letter-spacing: 0.04em;
+}
+
+/* Google Material 3 Reference Card */
+.card-google {
+  width: 100%;
+  max-width: 326px;
+  background: var(--m3-surface-1);
+  border-radius: 28px;
+  padding: 22px;
+  color: #1F1F1F;
+  position: relative;
+  font-family: var(--font-geo);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: background 0.25s ease;
+}
+
+.card-google-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-google-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: var(--m3-container);
+  color: var(--m3-on-container);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.card-google-chip-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--m3-primary);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  transition: background 0.25s ease;
+}
+
+.card-google-temp {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--m3-on-container);
+  line-height: 1;
+}
+
+.card-google-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #1F1F1F;
+}
+
+.card-google-sub {
+  font-size: 13px;
+  color: #444746;
+  margin: 0 0 18px;
+}
+
+.card-google-track {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--m3-surface-3);
+  padding: 3px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.card-google-track-fill {
+  width: 68%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--m3-primary);
+}
+
+.card-google-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.card-google-btn-tonal {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--m3-container);
+  color: var(--m3-on-container);
+  font-family: var(--font-geo);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-google-btn-filled {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--m3-primary);
+  color: var(--m3-on-primary);
+  font-family: var(--font-geo);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Linear Authentic vs Impostor */
+.card-linear-real {
+  background: #15161B;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.42);
+  border-radius: 10px;
+  padding: 16px 18px;
+  color: #ECEEF2;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+}
+
+.card-linear-fake {
+  background: #242429;
+  border: 2px solid #8B5CF6;
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.48);
+  border-radius: 20px;
+  padding: 20px;
+  color: #FFFFFF;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+}
+
+/* Braun Authentic vs Impostor */
+.card-braun-real {
+  background: #26282B;
+  border: 1px solid #17181A;
+  border-radius: 8px;
+  padding: 18px;
+  color: #E8E7E3;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.card-braun-fake {
+  background: linear-gradient(160deg, #52565E 0%, #1F2126 50%, #434750 100%);
+  border: 2px solid #9CA3AF;
+  border-radius: 18px;
+  padding: 18px;
+  color: #FFFFFF;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Teenage Engineering Authentic vs Impostor */
+.card-te-real {
+  background: #E2E1DC;
+  border: 1px solid #9A9890;
+  border-radius: 3px;
+  padding: 14px;
+  color: #171717;
+  font-family: var(--font-mono);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
+}
+
+.card-te-fake {
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-radius: 22px;
+  padding: 18px;
+  color: #111827;
+  font-family: var(--font-geo);
+  box-shadow: 0 12px 28px rgba(255, 79, 0, 0.20);
+}
+
+/* Stripe Authentic vs Impostor */
+.card-stripe-real {
+  background: #FFFFFF;
+  border-radius: 10px;
+  border: 1px solid #E3E8EE;
+  box-shadow:
+    0 2px 5px rgba(50, 50, 93, 0.09),
+    0 1px 1px rgba(0, 0, 0, 0.06);
+  padding: 18px 20px;
+  color: #0A2540;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+}
+
+.card-stripe-fake {
+  background: linear-gradient(135deg, #635BFF 0%, #EC4899 100%);
+  border-radius: 24px;
+  border: none;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  padding: 20px;
+  color: #FFFFFF;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   4. Section 05: Cross-Industry Brand Atlas + On-Card X-Ray
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-pill {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-plate);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.atlas-card {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.atlas-card.is-hidden {
+  display: none;
+}
+
+.atlas-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.atlas-card.wide.is-hidden {
+  display: none;
+}
+
+.atlas-visual {
+  height: 248px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.atlas-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.atlas-card.wide .atlas-visual {
+  height: auto;
+  min-height: 240px;
+  padding: 20px;
+  border-bottom: none;
+  border-right: 1px solid var(--rule);
+}
+
+.atlas-type-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 15;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  background: rgba(251, 249, 243, 0.94);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+
+.atlas-content {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.atlas-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.atlas-head h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.atlas-motto {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--vermilion);
+}
+
+.atlas-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.dna-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dna-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  background: var(--paper-vellum);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.swatch-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Section 06: CAD Aesthetic Parameter Mixer + Live Blueprint Sync
+   -------------------------------------------------------------------------- */
+.mixer-presets {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.preset-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.preset-btn {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-plate);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--vermilion);
+}
+
+.preset-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.mixer-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.mixer-controls {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.ctrl-range {
+  width: 100%;
+  accent-color: var(--vermilion);
+  cursor: pointer;
+}
+
+.seg-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-vellum);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 5px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.mixer-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mixer-stage {
+  flex: 1;
+  min-height: 336px;
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 24px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s ease;
+}
+
+.mixer-live-card {
+  width: 100%;
+  max-width: 332px;
+  position: relative;
+  z-index: 6;
+}
+
+.mixer-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.mixer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+
+.mixer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.mixer-card-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mixer-card-desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.mixer-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mixer-metric {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mixer-cta {
+  border: none;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.token-output {
+  background: #14161A;
+  color: #E5E7EB;
+  border: 1px solid var(--ink);
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: auto;
+}
+
+.token-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.token-copy-btn:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+/* --------------------------------------------------------------------------
+   6. Section 07 & 08: 7-Brand Same-Object Morphing & DIY Recipe Builder
+   -------------------------------------------------------------------------- */
+.morph-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.morph-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.morph-card {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.morph-stage {
+  height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.morph-meta {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.morph-brand {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.morph-cue {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+.diy-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.diy-step-card {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.diy-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.diy-step-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.diy-step-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.diy-rule-box {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.builder-shell {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.builder-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.builder-row-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.builder-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.builder-result {
+  padding: 22px;
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transition: all 0.2s ease;
+}
+
+.builder-summary-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+/* Responsive adjustments for interactive labs */
+@media (max-width: 920px) {
+  .blind-grid,
+  .scorecard-grid,
+  .atlas-grid,
+  .atlas-card.wide,
+  .mixer-grid,
+  .diy-steps,
+  .builder-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-card.wide .atlas-visual {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .morph-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .specimen-frame {
+    padding: 44px 14px 24px;
+    min-height: 330px;
+  }
+
+  .seg-group {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .morph-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-shell,
+  .mixer-controls,
+  .scorecard-panel {
+    padding: 16px;
+  }
+}
