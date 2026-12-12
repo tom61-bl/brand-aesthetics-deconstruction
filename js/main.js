@@ -9,7 +9,8 @@ import {
   initAtlasFilter,
   initParameterMixer,
   initMorphLab,
-  initDiyBuilder
+  initDiyBuilder,
+  initActionArchive
 } from './labs.js';
 
 function boot() {
@@ -20,6 +21,7 @@ function boot() {
   initParameterMixer();
   initMorphLab();
   initDiyBuilder();
+  initActionArchive();
 }
 
 if (document.readyState === 'loading') {

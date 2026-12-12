@@ -1,14 +1,21 @@
 /* ==========================================================================
    ISSUE 04 · BRAND AESTHETICS DECONSTRUCTION
-   Curatorial Design Monograph & Architectural Blueprint Token System
+   Independent Print Zine & Architectural Drafting Table Token System
    ========================================================================== */
 
 :root {
-  /* Drafting Vellum & Archival Paper Surfaces */
-  --paper-vellum: #F4F0E6;
+  /* Archival Vellum Paper & Deep Drafting-Table Surfaces */
+  --paper-vellum: #F5F1E8;
   --paper-plate: #FBF9F3;
   --paper-well: #EAE4D6;
   --paper-tint: #EFEAD9;
+
+  /* Full-Bleed Dark Drafting-Table Spread */
+  --draft-dark: #14191D;
+  --draft-dark-plate: #1B2228;
+  --draft-dark-rule: rgba(245, 241, 232, 0.14);
+  --draft-dark-ink: #F5F1E8;
+  --draft-dark-muted: #A6B0B8;
 
   /* Archival Carbon Ink Hierarchy */
   --ink: #16171A;
@@ -48,11 +55,14 @@
   --m3-surface-2: #E9EEF6;
   --m3-surface-3: #DDE3EA;
 
-  /* Editorial & Technical Typography */
-  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 4-Tier Independent Print Zine Typography */
+  --font-display: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  --font-subhead: 'Syne', 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
   --font-geo: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-hand: 'Caveat', 'Long Cang', cursive;
 
   /* Layout Rhythm */
   --max-w: 1180px;

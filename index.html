@@ -7,12 +7,21 @@
   <meta name="description" content="去掉 Logo，你凭什么 0.3 秒认出 Apple、Google、Linear、Braun 与 Teenage Engineering？交互式像素眼盲测、真实 SVG 蓝图 X-Ray 透视与六层视觉识别解剖。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/monograph.css" />
   <link rel="stylesheet" href="css/interactive.css" />
 </head>
 <body>
+
+  <!-- FIXED ARCHIVAL PAPER GRAIN OVERLAY (feTurbulence) -->
+  <svg class="zine-grain-overlay" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-grain)" />
+  </svg>
 
   <!-- UNIFIED 5-PART VISUAL ATLAS SERIES SWITCHER -->
   <div class="series-eyebrow" role="navigation" aria-label="Visual Atlas 系列导航">
@@ -48,17 +57,22 @@
         <a href="#param-mixer">06 参数调音台</a>
         <a href="#seven-morph">07 同物七变</a>
         <a href="#diy-framework">08 自建方法</a>
+        <a href="#action-archive">行动档案</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top">
 
+    <!-- SPREAD 01: ARCHIVAL VELLUM PAPER MASTHEAD -->
+    <div class="spread-band spread-paper">
+      <div class="bleed-watermark" aria-hidden="true">04</div>
+      <div class="container">
     <!-- HERO / CURATORIAL MONOGRAPH MASTHEAD -->
     <section class="hero">
       <div class="folio-meta-strip">
         <span>VISUAL ATLAS MONOGRAPH // NO. 04</span>
-        <span class="vermilion-tag">BLUEPRINT X-RAY EDITION · V2</span>
+        <span class="vermilion-tag">PRINT ZINE × BLUEPRINT X-RAY EDITION</span>
         <span>APPLE · GOOGLE · LINEAR · BRAUN · TE · STRIPE</span>
       </div>
 
@@ -71,6 +85,12 @@
           <div class="hero-cta-row">
             <a href="#blind-test" class="btn-draft-primary">开始 5 轮像素眼盲测</a>
             <a href="#param-mixer" class="btn-draft-ghost">打开参数调音台</a>
+          </div>
+          <div class="zine-marginalia" aria-label="编辑手写批注">
+            <svg class="zine-arrow" viewBox="0 0 36 18" aria-hidden="true">
+              <path d="M2 13 C 12 15, 22 10, 32 5 M 25 3 L 33 5 L 28 11" />
+            </svg>
+            <span>编者注：别看 Logo，先盯圆角转弯和 1px 描边</span>
           </div>
         </div>
 
@@ -97,7 +117,13 @@
         </div>
       </div>
     </section>
+      </div>
+    </div>
 
+    <!-- SPREAD 02: DEEP DRAFTING-TABLE DARK SPREAD (BLIND QUIZ + SVG X-RAY) -->
+    <div class="spread-band spread-dark">
+      <div class="bleed-watermark" aria-hidden="true">形</div>
+      <div class="container">
     <!-- SECTION 01: INTERACTIVE BLIND A/B PIXEL-EYE QUIZ + TRUE SVG BLUEPRINT X-RAY -->
     <section id="blind-test">
       <div class="sec-header">
@@ -107,6 +133,12 @@
           <p class="sec-subtitle">
             5 组去掉 Logo 的真假对决。选出真品后，页面会自动在卡片表面叠加<strong>朱红工程标尺、G2 连续曲率切线、同心圆角公式</strong>与材质引线，最后生成你的段位成绩单。
           </p>
+          <div class="zine-marginalia" aria-label="编辑手写批注">
+            <svg class="zine-arrow" viewBox="0 0 36 18" aria-hidden="true">
+              <path d="M2 5 C 12 3, 22 9, 32 13 M 27 7 L 33 13 L 25 15" />
+            </svg>
+            <span>暗室制图台：选完即刻亮出朱红工程尺</span>
+          </div>
         </div>
         <button id="xrayToggle" class="toggle-btn" type="button" aria-pressed="false">
           <span>开启蓝图透视（X-Ray）</span>
@@ -241,7 +273,13 @@
         </div>
       </div>
     </section>
+      </div>
+    </div>
 
+    <!-- SPREAD 03: ARCHIVAL VELLUM PAPER SPREAD (ARCHITECTURE, 6 LAYERS, CLASSICS, ATLAS) -->
+    <div class="spread-band spread-paper">
+      <div class="bleed-watermark" aria-hidden="true">骨</div>
+      <div class="container">
     <!-- SECTION 02: SYSTEM ARCHITECTURE -->
     <section id="why-unified">
       <div class="sec-header">
@@ -943,7 +981,13 @@
         </article>
       </div>
     </section>
+      </div>
+    </div>
 
+    <!-- SPREAD 04: DEEP DRAFTING-TABLE DARK SPREAD (CAD PARAMETER MIXER) -->
+    <div class="spread-band spread-dark">
+      <div class="bleed-watermark" aria-hidden="true">度</div>
+      <div class="container">
     <!-- SECTION 06: CAD AESTHETIC PARAMETER MIXER + LIVE X-RAY -->
     <section id="param-mixer">
       <div class="sec-header">
@@ -953,6 +997,12 @@
           <p class="sec-subtitle">
             先载入任意品牌基因，再单独拧动圆角、留白或材质，开启右侧实时蓝图 X-Ray，直接观察参数如何决定视觉归属感。
           </p>
+          <div class="zine-marginalia" aria-label="编辑手写批注">
+            <svg class="zine-arrow" viewBox="0 0 36 18" aria-hidden="true">
+              <path d="M2 13 C 12 15, 22 10, 32 5 M 25 3 L 33 5 L 28 11" />
+            </svg>
+            <span>试把 Apple 圆角拧到 0px，气质瞬间切到工业仪器</span>
+          </div>
         </div>
         <button id="mixerXrayBtn" class="toggle-btn" type="button" aria-pressed="false">
           <span>叠加实时蓝图 X-Ray</span>
@@ -1065,7 +1115,13 @@
         </div>
       </div>
     </section>
+      </div>
+    </div>
 
+    <!-- SPREAD 05: ARCHIVAL VELLUM PAPER SPREAD (MORPH, DIY, MATRIX, ACTION ARCHIVE) -->
+    <div class="spread-band spread-paper">
+      <div class="bleed-watermark" aria-hidden="true">04</div>
+      <div class="container">
     <!-- SECTION 07: SAME OBJECT x 7 BRANDS -->
     <section id="seven-morph">
       <div class="sec-header">
@@ -1271,6 +1327,96 @@
       </div>
     </section>
 
+    <!-- SECTION 10: ZINE ACTION ARCHIVE (localStorage) -->
+    <section id="action-archive">
+      <div class="sec-header">
+        <div>
+          <span class="sec-num">10 / ZINE ACTION ARCHIVE</span>
+          <h2 class="sec-title">行动档案馆：本周就能落地的 6 项品牌视觉自检</h2>
+          <p class="sec-subtitle">
+            勾选即自动存入本地浏览器（<code>localStorage</code>），下次打开继续对照推进，把读完的图鉴落进真实项目。
+          </p>
+          <div class="zine-marginalia" aria-label="编辑手写批注">
+            <svg class="zine-arrow" viewBox="0 0 36 18" aria-hidden="true">
+              <path d="M2 5 C 12 3, 22 9, 32 13 M 27 7 L 33 13 L 25 15" />
+            </svg>
+            <span>全部勾完再关网页，才算真正带走这期杂志</span>
+          </div>
+        </div>
+        <button id="archiveResetBtn" class="btn-draft-ghost" type="button">重置勾选</button>
+      </div>
+
+      <div class="archive-shell">
+        <div class="archive-head-bar">
+          <div class="archive-progress-wrap">
+            <div class="archive-bar" aria-hidden="true">
+              <div id="archiveBarFill" class="archive-bar-fill"></div>
+            </div>
+            <span id="archiveCount" class="archive-count">0 / 6 已归档</span>
+            <span id="archiveStamp" class="archive-stamp" hidden>ISSUE 04 COMPLETE</span>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">LOCALSTORAGE // AUTO-SAVED</span>
+        </div>
+
+        <ul id="actionArchiveList" class="archive-list">
+          <li class="archive-item">
+            <label>
+              <input type="checkbox" data-task="t1" />
+              <span>
+                <span class="archive-item-title">01 · 完成 5 轮像素眼盲测并复盘错题</span>
+                <span class="archive-item-desc">把错选卡片的蓝图 X-Ray 标注截下来，对照圆角切点与描边差异。</span>
+              </span>
+            </label>
+          </li>
+          <li class="archive-item">
+            <label>
+              <input type="checkbox" data-task="t2" />
+              <span>
+                <span class="archive-item-title">02 · 为当前项目写下 1 个物理隐喻和 2 条禁区</span>
+                <span class="archive-item-desc">放进仓库 README 或设计规范第一页，评审时直接拿禁区砍掉多余装饰。</span>
+              </span>
+            </label>
+          </li>
+          <li class="archive-item">
+            <label>
+              <input type="checkbox" data-task="t3" />
+              <span>
+                <span class="archive-item-title">03 · 核查全站嵌套圆角是否满足 R_out = R_in + P</span>
+                <span class="archive-item-desc">检查主卡片、弹窗与内嵌按钮，修掉四角发胖的偏心圆角。</span>
+              </span>
+            </label>
+          </li>
+          <li class="archive-item">
+            <label>
+              <input type="checkbox" data-task="t4" />
+              <span>
+                <span class="archive-item-title">04 · 统一空间深度语法（4 选 1，停掉混用）</span>
+                <span class="archive-item-desc">清查同时叠毛玻璃、粗描边和重投影的组件，只保留单一层级语言。</span>
+              </span>
+            </label>
+          </li>
+          <li class="archive-item">
+            <label>
+              <input type="checkbox" data-task="t5" />
+              <span>
+                <span class="archive-item-title">05 · 用调音台导出首版 CSS Tokens 放进 tokens.css</span>
+                <span class="archive-item-desc">把圆角、留白、字距和唯一强调色固化成变量，停止在业务代码里写死色值。</span>
+              </span>
+            </label>
+          </li>
+          <li class="archive-item">
+            <label>
+              <input type="checkbox" data-task="t6" />
+              <span>
+                <span class="archive-item-title">06 · 对首页和 404 空状态做一次去 Logo 盲测</span>
+                <span class="archive-item-desc">遮掉商标发给同事看 3 秒，确认他们能否直接说出这是你家的产品。</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <footer>
       <span>Visual Atlas · Issue 04 · 品牌美学语言解剖图鉴</span>
       <div class="footer-links">
@@ -1281,6 +1427,8 @@
         <a href="https://github.com/tom61-bl/brand-aesthetics-deconstruction" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </footer>
+      </div>
+    </div>
   </main>
 
   <script type="module" src="js/main.js"></script>

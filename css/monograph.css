@@ -24,9 +24,10 @@ html {
 
 body {
   margin: 0;
-  line-height: 1.65;
+  line-height: 1.75;
   font-size: 15px;
   overflow-x: hidden;
+  position: relative;
 }
 
 img,
@@ -244,10 +245,11 @@ a {
 
 .hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(32px, 4.3vw, 52px);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.6vw, 58px);
   line-height: 1.12;
-  letter-spacing: -0.03em;
-  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -424,10 +426,11 @@ section:last-of-type {
 
 .sec-title {
   margin: 0;
-  font-size: clamp(23px, 2.7vw, 31px);
-  letter-spacing: -0.025em;
-  line-height: 1.22;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -1037,5 +1040,401 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .classic-card:nth-child(odd),
+  .classic-card:nth-child(even) {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   10. INDEPENDENT PRINT ZINE SPREADS, PAPER GRAIN, MARGINALIA & ACTION ARCHIVE
+   ========================================================================== */
+
+/* Fixed subtle SVG feTurbulence paper grain overlay */
+.zine-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.036;
+  mix-blend-mode: multiply;
+}
+
+/* Full-Bleed Alternating Editorial Spreads */
+.spread-band {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.spread-band > .container > section {
+  border-bottom: none;
+}
+
+.spread-paper {
+  background-color: var(--paper-vellum);
+}
+
+.spread-dark {
+  background-color: var(--draft-dark);
+  background-image:
+    linear-gradient(to right, rgba(245, 241, 232, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 241, 232, 0.038) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--draft-dark-ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Oversized low-opacity bleed backdrop glyphs / issue numerals */
+.bleed-watermark {
+  position: absolute;
+  top: -26px;
+  right: max(12px, calc(50% - 620px));
+  font-family: var(--font-display);
+  font-size: clamp(160px, 24vw, 310px);
+  line-height: 0.85;
+  font-weight: 400;
+  color: var(--ink);
+  opacity: 0.048;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.spread-dark .bleed-watermark {
+  color: #F5F1E8;
+  opacity: 0.052;
+}
+
+.spread-band > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dark Drafting-Table Spread Overrides */
+.spread-dark .sec-title,
+.spread-dark .quiz-question,
+.spread-dark .verdict-head,
+.spread-dark .ctrl-head,
+.spread-dark .preset-label {
+  color: var(--draft-dark-ink);
+}
+
+.spread-dark .sec-subtitle,
+.spread-dark .quiz-hint,
+.spread-dark .verdict-proof {
+  color: var(--draft-dark-muted);
+}
+
+.spread-dark .sec-num {
+  color: #FF6B60;
+}
+
+.spread-dark .sec-num::after {
+  background: #FF6B60;
+}
+
+.spread-dark .toggle-btn {
+  background: var(--draft-dark-plate);
+  color: var(--draft-dark-ink);
+  border-color: rgba(245, 241, 232, 0.35);
+}
+
+.spread-dark .toggle-btn:hover {
+  border-color: #FF6B60;
+  color: #FF6B60;
+}
+
+.spread-dark .toggle-btn[aria-pressed="true"] {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFFFFF;
+}
+
+.spread-dark .lab-mode-bar,
+.spread-dark .quiz-hud,
+.spread-dark .quiz-verdict,
+.spread-dark .mixer-controls {
+  background: var(--draft-dark-plate);
+  border-color: var(--draft-dark-rule);
+}
+
+.spread-dark .mode-tab,
+.spread-dark .preset-btn,
+.spread-dark .seg-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--draft-dark-muted);
+  border-color: var(--draft-dark-rule);
+}
+
+.spread-dark .mode-tab:hover,
+.spread-dark .preset-btn:hover,
+.spread-dark .seg-btn:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.spread-dark .mode-tab.active,
+.spread-dark .preset-btn.active,
+.spread-dark .seg-btn.active {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFFFFF;
+}
+
+.spread-dark .quiz-score-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--draft-dark-rule);
+  color: var(--draft-dark-ink);
+}
+
+.spread-dark .quiz-dot {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--draft-dark-rule);
+}
+
+.spread-dark .quiz-dot.current {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.spread-dark .scorecard-panel {
+  background: var(--draft-dark-plate);
+  border-color: rgba(245, 241, 232, 0.35);
+  color: var(--draft-dark-ink);
+}
+
+.spread-dark .share-snippet-box {
+  background: #0E1216;
+  border-color: var(--draft-dark-rule);
+  color: #D6DCE2;
+}
+
+.spread-dark .btn-draft-ghost {
+  background: transparent;
+  color: var(--draft-dark-ink);
+  border-color: rgba(245, 241, 232, 0.35);
+}
+
+.spread-dark .btn-draft-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #FFFFFF;
+}
+
+.spread-dark .ctrl-val {
+  color: #FF8B82;
+}
+
+/* Syne geometric subhead accent */
+.brand-mark span:last-child,
+.meta-col-title,
+.pillar-card h3,
+.atlas-head h3,
+.classic-body h3,
+.diy-step-card h3 {
+  font-family: var(--font-subhead);
+}
+
+/* Handwritten Editor Marginalia + Hand-drawn SVG Editorial Arrows */
+.zine-marginalia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--vermilion);
+  margin-top: 10px;
+  transform: rotate(-1.2deg);
+  max-width: 100%;
+}
+
+.spread-dark .zine-marginalia {
+  color: #FF8B82;
+}
+
+.zine-arrow {
+  width: 34px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Micro-Tilted Polaroid / Specimen Frames in Classic Hall of Fame */
+.classic-card {
+  background: #FFFFFF;
+  padding: 10px 10px 14px;
+  box-shadow: 0 8px 22px rgba(22, 23, 26, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.classic-card:nth-child(odd) {
+  transform: rotate(-0.9deg);
+}
+
+.classic-card:nth-child(even) {
+  transform: rotate(0.85deg);
+}
+
+.classic-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 14px 28px rgba(22, 23, 26, 0.12);
+}
+
+.classic-stage {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+/* Zine Action Archive (localStorage Checklist) */
+.archive-shell {
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--ink);
+  padding: 26px 28px;
+}
+
+.archive-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+.archive-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.archive-bar {
+  width: 160px;
+  height: 8px;
+  background: var(--paper-well);
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+}
+
+.archive-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--vermilion);
+  transition: width 0.25s ease;
+}
+
+.archive-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.archive-stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ok-green);
+  border: 1.5px solid var(--ok-green);
+  padding: 2px 8px;
+  background: #E8F6EE;
+}
+
+.archive-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-item {
+  border: 1px solid var(--rule);
+  background: var(--paper-vellum);
+  padding: 13px 15px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.archive-item.is-checked {
+  border-color: var(--ok-green);
+  background: #F1F8F3;
+}
+
+.archive-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.archive-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vermilion);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.archive-item-title {
+  display: block;
+  font-family: var(--font-subhead);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.archive-item.is-checked .archive-item-title {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.archive-item-desc {
+  display: block;
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .archive-list {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-shell {
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bleed-watermark {
+    font-size: 132px;
+    right: 6px;
+    top: -10px;
+  }
+
+  .zine-marginalia {
+    font-size: 19px;
+    transform: none;
+  }
+
+  .classic-card:nth-child(odd),
+  .classic-card:nth-child(even) {
+    transform: none;
   }
 }

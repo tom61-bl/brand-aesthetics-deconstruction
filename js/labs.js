@@ -642,3 +642,69 @@ export function initDiyBuilder() {
 
   renderBuilder();
 }
+
+/**
+ * Zine Action Archive persisted in localStorage
+ */
+export function initActionArchive() {
+  const listEl = document.getElementById('actionArchiveList');
+  if (!listEl) return;
+
+  const STORAGE_KEY = 'visual_atlas_04_action_archive';
+  const countEl = document.getElementById('archiveCount');
+  const barEl = document.getElementById('archiveBarFill');
+  const stampEl = document.getElementById('archiveStamp');
+  const resetBtn = document.getElementById('archiveResetBtn');
+
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+  } catch {
+    saved = {};
+  }
+
+  const checkboxes = [...listEl.querySelectorAll('input[type="checkbox"][data-task]')];
+
+  function syncUI() {
+    let done = 0;
+    checkboxes.forEach((cb) => {
+      const id = cb.dataset.task;
+      const checked = Boolean(saved[id]);
+      cb.checked = checked;
+      cb.closest('.archive-item')?.classList.toggle('is-checked', checked);
+      if (checked) done += 1;
+    });
+    const total = checkboxes.length || 1;
+    const pct = Math.round((done / total) * 100);
+    if (countEl) countEl.textContent = `${done} / ${total} 已归档`;
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (stampEl) stampEl.hidden = done < total;
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch {
+      // Ignore storage quota errors in restricted browsing modes
+    }
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      saved[cb.dataset.task] = cb.checked;
+      persist();
+      syncUI();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      saved = {};
+      persist();
+      syncUI();
+    });
+  }
+
+  syncUI();
+}
+
