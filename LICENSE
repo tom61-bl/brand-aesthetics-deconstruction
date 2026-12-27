@@ -1,7 +1,4 @@
-Dual License Notice
-===================
-
-1. Software & Source Code (*.html, css/*, js/*) — MIT License
+MIT License
 
 Copyright (c) 2026 Visual Atlas Contributors
 
@@ -22,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-2. Editorial Content, Copy & Original Diagrams — CC BY-SA 4.0
-
-All original Chinese/English editorial text, curatorial commentary, and custom
-SVG diagrams in this repository are licensed under the Creative Commons
-Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
-To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/
