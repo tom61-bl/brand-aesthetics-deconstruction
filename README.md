@@ -1,8 +1,11 @@
+> **Part of the [Visual Atlas](https://github.com/tom61-bl/visual-atlas) 18-Volume Interactive Visual Aesthetics Flagship** ([Open Portal](https://tom61-bl.github.io/visual-atlas/) · [Issue 00 Manifesto](https://tom61-bl.github.io/visual-atlas/manifesto/))
+
 # 品牌美学语言解剖图鉴 · Brand Aesthetics Deconstruction
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-D63A2F?style=for-the-badge)](https://tom61-bl.github.io/brand-aesthetics-deconstruction/)
-[![Visual Atlas](https://img.shields.io/badge/Visual%20Atlas-Issue%2004-16171A?style=for-the-badge)](https://github.com/tom61-bl/visual-atlas)
-[![License: MIT + CC BY-SA 4.0](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY--SA%204.0-0B6E99?style=for-the-badge)](./LICENSE)
+[![Visual Atlas](https://img.shields.io/badge/Visual%20Atlas-Issue%2004%20of%2018-16171A?style=for-the-badge)](https://github.com/tom61-bl/visual-atlas)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-0B6E99?style=for-the-badge)](./LICENSE)
+[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-545550?style=for-the-badge)](./LICENSE-CONTENT)
 
 > **去掉 Logo，你凭什么 0.3 秒认出 Apple、Google、Linear、Braun 与 Teenage Engineering？**
 > 5 轮零 Logo 像素眼盲测 + 真实卡片表面 SVG 蓝图 X-Ray 透视 + 7 大品牌参数调音台。
